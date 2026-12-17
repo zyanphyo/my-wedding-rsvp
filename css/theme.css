@@ -1,0 +1,54 @@
+/* ============================================================
+   Theme tokens — change colors here only
+   ============================================================ */
+:root {
+  /* Backgrounds */
+  --color-bg: #fce8ef;
+  --color-bg-soft: #fff5f8;
+  --color-bg-deep: #f5c6d6;
+  --color-surface: rgba(255, 255, 255, 0.82);
+  --color-surface-solid: #ffffff;
+
+  /* Brand pinks */
+  --color-primary: #e891a8;
+  --color-primary-deep: #d46b88;
+  --color-secondary: #f5c6d6;
+  --color-secondary-soft: #fce8ef;
+
+  /* Accents */
+  --color-accent-gold: #c9a86a;
+  --color-accent-gold-soft: #e8d5a8;
+  --color-love: #e85a7a;
+
+  /* Text */
+  --color-text: #5c2a3a;
+  --color-text-muted: #8a5a6a;
+  --color-text-on-primary: #ffffff;
+
+  /* Borders & shadows */
+  --color-border: rgba(232, 145, 168, 0.35);
+  --color-border-strong: rgba(212, 107, 136, 0.55);
+  --shadow-soft: 0 8px 32px rgba(92, 42, 58, 0.08);
+  --shadow-glow: 0 0 24px rgba(232, 145, 168, 0.35);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Typography — soft serif for names/headings, clear sans for UI */
+  --font-script: "Lora", Georgia, serif;
+  --font-display: "Lora", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+
+  /* Motion */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-normal: 450ms;
+  --duration-slow: 700ms;
+
+  /* Layout */
+  --step-max-width: 440px;
+  --page-pad: 1.25rem;
+}

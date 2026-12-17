@@ -1,0 +1,239 @@
+/* Step enter / exit */
+.step.is-entering {
+  display: flex;
+  animation: stepEnter var(--duration-slow) var(--ease-soft) both;
+}
+
+.step.is-exiting {
+  display: flex;
+  animation: stepExit var(--duration-normal) var(--ease-soft) both;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+@keyframes stepEnter {
+  from {
+    opacity: 0;
+    transform: translateX(28px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes stepExit {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-24px) scale(0.98);
+  }
+}
+
+.step.is-entering-back {
+  display: flex;
+  animation: stepEnterBack var(--duration-slow) var(--ease-soft) both;
+}
+
+.step.is-exiting-back {
+  display: flex;
+  animation: stepExitBack var(--duration-normal) var(--ease-soft) both;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+@keyframes stepEnterBack {
+  from {
+    opacity: 0;
+    transform: translateX(-28px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes stepExitBack {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(24px) scale(0.98);
+  }
+}
+
+/* Ambient motion */
+.ambient__shape--1 {
+  animation: driftA 18s ease-in-out infinite alternate;
+}
+
+.ambient__shape--2 {
+  animation: driftB 22s ease-in-out infinite alternate;
+}
+
+.ambient__shape--3 {
+  animation: driftC 20s ease-in-out infinite alternate;
+}
+
+.ambient__shape--4 {
+  animation: driftA 14s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes driftA {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(24px, 18px) scale(1.06);
+  }
+}
+
+@keyframes driftB {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate(-20px, 30px) rotate(12deg);
+  }
+}
+
+@keyframes driftC {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(16px, -12px);
+  }
+}
+
+.ambient__heart {
+  animation: floatHeart 10s ease-in-out infinite;
+}
+
+.ambient__heart:nth-child(2) {
+  animation-duration: 12s;
+  animation-delay: -2s;
+}
+
+.ambient__heart:nth-child(3) {
+  animation-duration: 14s;
+  animation-delay: -4s;
+}
+
+.ambient__heart:nth-child(4) {
+  animation-duration: 11s;
+  animation-delay: -1s;
+}
+
+.ambient__heart:nth-child(5) {
+  animation-duration: 13s;
+  animation-delay: -3s;
+}
+
+@keyframes floatHeart {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(8deg);
+  }
+}
+
+.love-badge {
+  animation: lovePulse 3.2s ease-in-out infinite;
+}
+
+@keyframes lovePulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.counter__value.is-bump {
+  animation: numberBump 280ms var(--ease-soft);
+}
+
+@keyframes numberBump {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes wishModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cloudDriftA {
+  from {
+    transform: translateX(0) translateY(0);
+  }
+  to {
+    transform: translateX(5%) translateY(2%);
+  }
+}
+
+@keyframes cloudDriftB {
+  from {
+    transform: translateX(0) translateY(0);
+  }
+  to {
+    transform: translateX(-4%) translateY(-2%);
+  }
+}
+
+.confetti-piece {
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .step.is-entering,
+  .step.is-entering-back,
+  .step.is-exiting,
+  .step.is-exiting-back {
+    animation: none;
+  }
+}

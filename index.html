@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Wedding RSVP for Zay Yar Phyo & Su Nandar Aung — January 17, 2027" />
+  <title>Zay & Su | Wedding RSVP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+  <div class="app" id="app">
+    <div class="ambient" aria-hidden="true">
+      <div class="ambient__shape ambient__shape--1"></div>
+      <div class="ambient__shape ambient__shape--2"></div>
+      <div class="ambient__shape ambient__shape--3"></div>
+      <div class="ambient__shape ambient__shape--4"></div>
+      <div class="ambient__hearts">
+        <img class="ambient__heart" style="top: 12%; left: 18%" src="assets/love/heart.svg" alt="" />
+        <img class="ambient__heart ambient__heart--lg" style="top: 22%; right: 14%" src="assets/love/heart.svg"
+          alt="" />
+        <img class="ambient__heart" style="top: 48%; left: 8%" src="assets/love/sparkle.svg" alt="" />
+        <img class="ambient__heart" style="top: 62%; right: 12%" src="assets/love/heart.svg" alt="" />
+        <img class="ambient__heart ambient__heart--lg" style="bottom: 18%; left: 22%" src="assets/love/sparkle.svg"
+          alt="" />
+      </div>
+      <img class="ambient__floral ambient__floral--tl" src="assets/flowers/flower-1.png" alt="" />
+      <img class="ambient__floral ambient__floral--tr" src="assets/flowers/flower-2.png" alt="" />
+      <img class="ambient__floral ambient__floral--bl" src="assets/flowers/flower-3.png" alt="" />
+      <img class="ambient__floral ambient__floral--br" src="assets/flowers/flower-4.png" alt="" />
+    </div>
+
+    <button type="button" class="step-back is-hidden" id="btn-step-back" aria-label="Go back" title="Back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>Back</span>
+    </button>
+
+    <button type="button" class="music-toggle" id="music-toggle" aria-label="Toggle background music"
+      aria-pressed="false" title="Music">
+      <svg id="music-icon-on" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
+      </svg>
+      <svg id="music-icon-off" class="is-hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6zm7.1 14.5L4.5 3 3 4.5l16.6 16.6 1.5-1.6z" />
+      </svg>
+    </button>
+
+    <main class="steps" id="steps">
+      <!-- Welcome -->
+      <section class="step is-active" data-step="welcome" id="step-welcome" aria-label="Welcome">
+        <div class="step__inner">
+          <div class="step__panel">
+            <img class="love-badge" src="assets/love/hearts-pair.svg" alt="" />
+            <p class="eyebrow">Wedding Invitation</p>
+            <h1 class="couple-names">
+              <span id="welcome-groom">Zay Yar Phyo</span>
+              <span>&amp;</span>
+              <span id="welcome-bride">Su Nandar Aung</span>
+            </h1>
+            <p class="wedding-date" id="welcome-date">January 17, 2027</p>
+            <p class="lead" id="welcome-message"></p>
+            <button type="button" class="btn btn--primary" id="btn-start-rsvp">
+              Accept Invitation
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Combined RSVP -->
+      <section class="step" data-step="rsvp" id="step-rsvp" aria-label="RSVP form" hidden>
+        <div class="step__inner">
+          <div class="step__panel">
+            <img class="love-badge" src="assets/love/heart.svg" alt="" />
+            <h2 class="step-title">Your RSVP</h2>
+            <p class="step-sub">We would be honored by your reply.</p>
+
+            <form id="rsvp-form" novalidate>
+              <div class="form-group">
+                <label for="guest-name" id="label-guest-name">May we know your name?</label>
+                <input class="input" type="text" id="guest-name" name="guestName" autocomplete="name"
+                  placeholder="Your full name" required maxlength="80" />
+                <p class="field-error" id="error-guest-name" role="alert"></p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" id="label-attendance">Will you be joining our celebration?</label>
+                <div class="attendance-options" role="group" aria-labelledby="label-attendance">
+                  <button type="button" class="attendance-option" data-attendance="accepted" id="btn-accept">
+                    <span class="attendance-option__icon">
+                      <img src="assets/love/heart.svg" alt="" />
+                    </span>
+                    <span class="attendance-option__label" id="label-accept">Joyfully Accept</span>
+                  </button>
+                  <button type="button" class="attendance-option attendance-option--decline" data-attendance="declined"
+                    id="btn-decline">
+                    <span class="attendance-option__icon">
+                      <img src="assets/love/sparkle.svg" alt="" />
+                    </span>
+                    <span class="attendance-option__label" id="label-decline">Regretfully Decline</span>
+                  </button>
+                </div>
+                <p class="field-error" id="error-attendance" role="alert"></p>
+              </div>
+
+              <div class="form-group guest-count" id="guest-count-group">
+                <label id="label-guest-count">How many guests will be joining us, including yourself?</label>
+                <div class="counter" aria-labelledby="label-guest-count">
+                  <button type="button" class="counter__btn" id="guest-minus" aria-label="Decrease guests">−</button>
+                  <span class="counter__value" id="guest-count-value" aria-live="polite">1</span>
+                  <button type="button" class="counter__btn" id="guest-plus" aria-label="Increase guests">+</button>
+                </div>
+                <p class="guest-confirm" id="guest-confirm"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="guest-message" id="label-message">Would you like to leave us a message?</label>
+                <textarea class="textarea" id="guest-message" name="message"
+                  placeholder="Share a note with the couple (optional)" rows="3" maxlength="500"></textarea>
+                <div class="char-count" id="message-count">0 / 500</div>
+              </div>
+
+              <button type="submit" class="btn btn--primary" id="btn-rsvp-submit">Submit RSVP</button>
+              <p class="status-message" id="rsvp-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wishes -->
+      <section class="step" data-step="wishes" id="step-wishes" aria-label="Wedding wishes" hidden>
+        <div class="step__inner">
+          <div class="step__panel">
+            <img class="love-badge" src="assets/love/hearts-pair.svg" alt="" />
+            <h2 class="step-title" id="wishes-heading">Send Your Wishes to the Happy Couple</h2>
+            <p class="step-sub">Messages from friends &amp; family</p>
+
+            <div class="wishes-sky" id="wishes-list" aria-live="polite"></div>
+            <p class="wishes-empty is-hidden" id="wishes-empty">No wishes yet — be the first to share yours.</p>
+
+            <form class="wish-form" id="wish-form" novalidate>
+              <h3 class="wish-form__title">Leave a wish</h3>
+              <div class="form-group">
+                <label for="wish-name">May we know your name?</label>
+                <input class="input" type="text" id="wish-name" name="wishName" autocomplete="name"
+                  placeholder="Your full name" required maxlength="80" />
+                <p class="field-error" id="error-wish-name" role="alert"></p>
+              </div>
+              <div class="form-group">
+                <label for="wish-message">Would you like to leave us a message?</label>
+                <textarea class="textarea" id="wish-message" name="wishMessage"
+                  placeholder="Share a note with the couple" rows="3" required maxlength="500"></textarea>
+                <div class="char-count" id="wish-count">0 / 500</div>
+                <p class="field-error" id="error-wish-message" role="alert"></p>
+              </div>
+              <div class="btn-stack">
+                <button type="submit" class="btn btn--primary" id="btn-wish-submit">Send Wish</button>
+                <button type="button" class="btn btn--primary" id="btn-wishes-continue">Continue</button>
+              </div>
+              <p class="status-message" id="wish-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Thanks -->
+      <section class="step" data-step="thanks" id="step-thanks" aria-label="Thank you" hidden>
+        <div class="step__inner">
+          <div class="step__panel">
+            <img class="love-badge" src="assets/love/hearts-pair.svg" alt="" />
+            <h2 class="step-title" id="thanks-title">Thank You for Your RSVP!</h2>
+            <p class="lead" id="thanks-body"></p>
+            <p class="couple-names" style="font-size: 2rem; margin-top: 0.5rem">
+              <span id="thanks-couple">Zay &amp; Su</span>
+            </p>
+            <p class="wedding-date" id="thanks-date">January 17, 2027</p>
+
+            <div class="countdown" id="countdown" aria-label="Countdown to wedding">
+              <div class="countdown__cell">
+                <div class="countdown__value" id="cd-days">0</div>
+                <div class="countdown__label">Days</div>
+              </div>
+              <div class="countdown__cell">
+                <div class="countdown__value" id="cd-hours">0</div>
+                <div class="countdown__label">Hours</div>
+              </div>
+              <div class="countdown__cell">
+                <div class="countdown__value" id="cd-mins">0</div>
+                <div class="countdown__label">Mins</div>
+              </div>
+              <div class="countdown__cell">
+                <div class="countdown__value" id="cd-secs">0</div>
+                <div class="countdown__label">Secs</div>
+              </div>
+            </div>
+
+            <div class="venue-block">
+              <strong id="thanks-venue">REHAT @ DUSUN TEKALI</strong>
+              <span id="thanks-address"></span>
+            </div>
+
+            <a class="btn btn--primary" id="btn-maps" href="#" target="_blank" rel="noopener noreferrer">
+              Get Directions
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="confetti-layer" aria-hidden="true"></div>
+  </div>
+
+  <div
+    class="wish-modal"
+    id="wish-modal"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="wish-modal-name"
+  >
+    <button type="button" class="wish-modal__backdrop" id="wish-modal-backdrop" aria-label="Close wish"></button>
+    <div class="wish-modal__dialog">
+      <button type="button" class="wish-modal__close" id="wish-modal-close" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <img class="wish-modal__seal" src="assets/love/letter-heart.svg" alt="" />
+      <p class="wish-modal__label">A wish from</p>
+      <h3 class="wish-modal__name" id="wish-modal-name"></h3>
+      <p class="wish-modal__message" id="wish-modal-message"></p>
+    </div>
+  </div>
+
+  <audio id="bg-music" loop preload="auto" src="assets/audio/background.mp3"></audio>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/rsvp.js"></script>
+  <script src="js/wishes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
