@@ -45,22 +45,6 @@
   .attendance-option__label {
     font-size: 1.05rem;
   }
-
-  .ambient__floral--tl {
-    width: min(14vw, 130px);
-  }
-
-  .ambient__floral--tr {
-    width: min(12vw, 118px);
-  }
-
-  .ambient__floral--bl {
-    width: min(13vw, 124px);
-  }
-
-  .ambient__floral--br {
-    width: min(14vw, 132px);
-  }
 }
 
 @media (min-width: 960px) {
@@ -88,11 +72,6 @@
     padding-top: 3.5rem;
     padding-bottom: 1.5rem;
     align-items: flex-start;
-  }
-
-  .ambient__floral {
-    opacity: 0.3;
-    width: 120px;
   }
 
   .love-badge {

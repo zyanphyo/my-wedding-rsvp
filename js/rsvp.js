@@ -3,7 +3,7 @@
 
   const state = {
     guestName: "",
-    attendance: null,
+    attendance: "accepted",
     guestCount: 1,
     message: "",
     submitted: false,
@@ -156,9 +156,7 @@
     message.value = "";
     state.message = "";
     // Keep guestName + attendance in state for wishes prefill and thank-you copy
-    accept.classList.remove("is-selected");
-    decline.classList.remove("is-selected");
-    guestGroup.classList.remove("is-visible");
+    setAttendance("accepted");
     updateMessageCount();
   }
 
@@ -265,6 +263,7 @@
 
     message.addEventListener("input", updateMessageCount);
     updateMessageCount();
+    setAttendance("accepted");
     updateGuestCountUI();
 
     form.addEventListener("submit", handleSubmit);

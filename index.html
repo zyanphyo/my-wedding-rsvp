@@ -33,10 +33,6 @@
         <img class="ambient__heart ambient__heart--lg" style="bottom: 18%; left: 22%" src="assets/love/sparkle.svg"
           alt="" />
       </div>
-      <img class="ambient__floral ambient__floral--tl" src="assets/flowers/flower-1.png" alt="" />
-      <img class="ambient__floral ambient__floral--tr" src="assets/flowers/flower-2.png" alt="" />
-      <img class="ambient__floral ambient__floral--bl" src="assets/flowers/flower-3.png" alt="" />
-      <img class="ambient__floral ambient__floral--br" src="assets/flowers/flower-4.png" alt="" />
     </div>
 
     <button type="button" class="step-back is-hidden" id="btn-step-back" aria-label="Go back" title="Back">
@@ -68,7 +64,15 @@
               <span>&amp;</span>
               <span id="welcome-bride">Su Nandar Aung</span>
             </h1>
-            <p class="wedding-date" id="welcome-date">January 17, 2027</p>
+            <div class="date-lockup" id="welcome-date" aria-label="January 17, 2027">
+              <p class="date-lockup__weekday" id="welcome-weekday">Sunday</p>
+              <div class="date-lockup__row">
+                <span class="date-lockup__side" id="welcome-month">January</span>
+                <span class="date-lockup__day" id="welcome-day">17</span>
+                <span class="date-lockup__side" id="welcome-year">2027</span>
+              </div>
+              <p class="date-lockup__time" id="welcome-time">10:00 AM – 13:00 PM</p>
+            </div>
             <p class="lead" id="welcome-message"></p>
             <button type="button" class="btn btn--primary" id="btn-start-rsvp">
               Accept Invitation
@@ -96,7 +100,7 @@
               <div class="form-group">
                 <label class="form-label" id="label-attendance">Will you be joining our celebration?</label>
                 <div class="attendance-options" role="group" aria-labelledby="label-attendance">
-                  <button type="button" class="attendance-option" data-attendance="accepted" id="btn-accept">
+                  <button type="button" class="attendance-option is-selected" data-attendance="accepted" id="btn-accept">
                     <span class="attendance-option__icon">
                       <img src="assets/love/heart.svg" alt="" />
                     </span>
@@ -113,7 +117,7 @@
                 <p class="field-error" id="error-attendance" role="alert"></p>
               </div>
 
-              <div class="form-group guest-count" id="guest-count-group">
+              <div class="form-group guest-count is-visible" id="guest-count-group">
                 <label id="label-guest-count">How many guests will be joining us, including yourself?</label>
                 <div class="counter" aria-labelledby="label-guest-count">
                   <button type="button" class="counter__btn" id="guest-minus" aria-label="Decrease guests">−</button>

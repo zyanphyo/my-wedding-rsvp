@@ -2,12 +2,29 @@
   const config = global.WeddingConfig;
   let countdownTimer = null;
 
+  function fillWelcomeDate() {
+    const date = new Date(config.weddingDateISO);
+    const month = date.toLocaleString("en-US", { month: "long" });
+    const weekday = config.weddingDayLabel || date.toLocaleString("en-US", { weekday: "long" });
+    const lockup = document.getElementById("welcome-date");
+
+    document.getElementById("welcome-weekday").textContent = weekday;
+    document.getElementById("welcome-month").textContent = month;
+    document.getElementById("welcome-day").textContent = String(date.getDate());
+    document.getElementById("welcome-year").textContent = String(date.getFullYear());
+    document.getElementById("welcome-time").textContent = config.weddingTime;
+    if (lockup) {
+      lockup.setAttribute(
+        "aria-label",
+        weekday + ", " + config.weddingDateDisplay + ", " + config.weddingTime
+      );
+    }
+  }
+
   function fillStaticCopy() {
     document.getElementById("welcome-groom").textContent = config.groomName;
     document.getElementById("welcome-bride").textContent = config.brideName;
-    document.getElementById("welcome-date").textContent =
-      config.weddingDateDisplay +
-      (config.weddingDayLabel ? " (" + config.weddingDayLabel + ")" : "");
+    fillWelcomeDate();
     document.getElementById("welcome-message").textContent = config.copy.welcomeMessage;
 
     document.getElementById("thanks-couple").textContent = config.coupleShort;
