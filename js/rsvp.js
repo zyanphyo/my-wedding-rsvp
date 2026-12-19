@@ -46,7 +46,6 @@
       guestValue: document.getElementById("guest-count-value"),
       guestMinus: document.getElementById("guest-minus"),
       guestPlus: document.getElementById("guest-plus"),
-      guestConfirm: document.getElementById("guest-confirm"),
       message: document.getElementById("guest-message"),
       messageCount: document.getElementById("message-count"),
       submit: document.getElementById("btn-rsvp-submit"),
@@ -72,20 +71,10 @@
   }
 
   function updateGuestCountUI() {
-    const { guestValue, guestMinus, guestPlus, guestConfirm } = els();
+    const { guestValue, guestMinus, guestPlus } = els();
     guestValue.textContent = String(state.guestCount);
     guestMinus.disabled = state.guestCount <= 1;
     guestPlus.disabled = state.guestCount >= config.maxGuests;
-
-    if (state.attendance === "accepted") {
-      const n = state.guestCount;
-      guestConfirm.textContent =
-        n === 1
-          ? "Wonderful — we'll save a seat for you."
-          : "Wonderful — we'll save seats for " + n + " guests.";
-    } else {
-      guestConfirm.textContent = "";
-    }
   }
 
   function updateMessageCount() {
