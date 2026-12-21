@@ -622,6 +622,13 @@ button {
   line-height: 1;
 }
 
+.guest-confirm {
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  font-style: normal;
+}
+
 /* Status / loading */
 .status-message {
   margin-top: 0.45rem;
