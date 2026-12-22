@@ -6,9 +6,11 @@ Built with HTML, CSS, and Vanilla JavaScript. Data is stored in Google Sheets vi
 
 ## Features
 
-- Full-screen journey: Welcome → RSVP form → Wishes → Thank you
-- Combined RSVP form: name, attendance, guest count, optional message, submit
-- Moderated wedding wishes (pending until approved in Sheets)
+- Full-screen journey: Welcome → RSVP form → Thank you
+- Myanmar invitation page at `/my`
+- Combined RSVP form: name, attendance, guest count, optional wish/message, submit
+- Wishes box appears on the thank-you page after a guest submits
+- Wedding wishes are saved from the RSVP message when a guest fills it in
 - Pink romantic theme with shapes, love imagery, and soft animations
 - Looping background music with mute toggle
 - Countdown, Google Maps directions, confetti on thank-you
@@ -18,9 +20,12 @@ Built with HTML, CSS, and Vanilla JavaScript. Data is stored in Google Sheets vi
 
 ```
 ├── index.html
+├── my/index.html          # Myanmar invitation at /my
+├── docs/my/               # Myanmar invitation copy
 ├── css/
 │   ├── theme.css          # Color tokens (change palette here)
 │   ├── style.css
+│   ├── my.css             # Myanmar invitation card
 │   ├── animations.css
 │   └── responsive.css
 ├── js/
@@ -31,6 +36,7 @@ Built with HTML, CSS, and Vanilla JavaScript. Data is stored in Google Sheets vi
 │   ├── music.js
 │   ├── rsvp.js
 │   ├── wishes.js
+│   ├── my-invitation.js
 │   └── api.js
 ├── assets/
 │   ├── audio/background.mp3

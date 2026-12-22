@@ -20,10 +20,6 @@
 <body>
   <div class="app" id="app">
     <div class="ambient" aria-hidden="true">
-      <div class="ambient__shape ambient__shape--1"></div>
-      <div class="ambient__shape ambient__shape--2"></div>
-      <div class="ambient__shape ambient__shape--3"></div>
-      <div class="ambient__shape ambient__shape--4"></div>
       <div class="ambient__hearts">
         <img class="ambient__heart" style="top: 12%; left: 18%" src="assets/love/heart.svg" alt="" />
         <img class="ambient__heart ambient__heart--lg" style="top: 22%; right: 14%" src="assets/love/heart.svg"
@@ -128,7 +124,7 @@
               </div>
 
               <div class="form-group">
-                <label for="guest-message" id="label-message">Would you like to leave us a message?</label>
+                <label for="guest-message" id="label-message">Would you like to leave us a wish?</label>
                 <textarea class="textarea" id="guest-message" name="message"
                   placeholder="Share a note with the couple (optional)" rows="3" maxlength="500"></textarea>
                 <div class="char-count" id="message-count">0 / 500</div>
@@ -136,42 +132,6 @@
 
               <button type="submit" class="btn btn--primary" id="btn-rsvp-submit">Submit RSVP</button>
               <p class="status-message" id="rsvp-status" role="status" aria-live="polite"></p>
-            </form>
-          </div>
-        </div>
-      </section>
-
-      <!-- Wishes -->
-      <section class="step" data-step="wishes" id="step-wishes" aria-label="Wedding wishes" hidden>
-        <div class="step__inner">
-          <div class="step__panel">
-            <img class="love-badge" src="assets/love/hearts-pair.svg" alt="" />
-            <h2 class="step-title" id="wishes-heading">Send Your Wishes to the Happy Couple</h2>
-            <p class="step-sub">Messages from friends &amp; family</p>
-
-            <div class="wishes-sky" id="wishes-list" aria-live="polite"></div>
-            <p class="wishes-empty is-hidden" id="wishes-empty">No wishes yet — be the first to share yours.</p>
-
-            <form class="wish-form" id="wish-form" novalidate>
-              <h3 class="wish-form__title">Leave a wish</h3>
-              <div class="form-group">
-                <label for="wish-name">May we know your name?</label>
-                <input class="input" type="text" id="wish-name" name="wishName" autocomplete="name"
-                  placeholder="Your full name" required maxlength="80" />
-                <p class="field-error" id="error-wish-name" role="alert"></p>
-              </div>
-              <div class="form-group">
-                <label for="wish-message">Would you like to leave us a message?</label>
-                <textarea class="textarea" id="wish-message" name="wishMessage"
-                  placeholder="Share a note with the couple" rows="3" required maxlength="500"></textarea>
-                <div class="char-count" id="wish-count">0 / 500</div>
-                <p class="field-error" id="error-wish-message" role="alert"></p>
-              </div>
-              <div class="btn-stack">
-                <button type="submit" class="btn btn--primary" id="btn-wish-submit">Send Wish</button>
-                <button type="button" class="btn btn--primary" id="btn-wishes-continue">Continue</button>
-              </div>
-              <p class="status-message" id="wish-status" role="status" aria-live="polite"></p>
             </form>
           </div>
         </div>
@@ -206,6 +166,12 @@
                 <div class="countdown__value" id="cd-secs">0</div>
                 <div class="countdown__label">Secs</div>
               </div>
+            </div>
+
+            <div class="wishes-block" id="wishes-block">
+              <h3 class="wishes-block__title" id="wishes-heading">Wishes from friends &amp; family</h3>
+              <div class="wishes-sky" id="wishes-list" aria-live="polite"></div>
+              <p class="wishes-empty is-hidden" id="wishes-empty">No wishes yet — be the first to share yours.</p>
             </div>
 
             <div class="venue-block">

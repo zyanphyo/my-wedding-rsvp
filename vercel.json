@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/my", "destination": "/my/index.html" },
+    { "source": "/my/", "destination": "/my/index.html" }
+  ]
+}

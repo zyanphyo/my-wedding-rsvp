@@ -1,0 +1,214 @@
+/* Myanmar invitation route — same pink theme, bordered card */
+
+@font-face {
+  font-family: "NK SSmart2";
+  src: url("/assets/fonts/NK_SSmart2.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+body.page-my {
+  --font-myanmar: "NK SSmart2", "Noto Serif Myanmar", serif;
+  font-family: var(--font-myanmar);
+}
+
+.page-my .app {
+  overflow: visible;
+}
+
+.page-my .step {
+  align-items: flex-start;
+  padding-top: calc(var(--page-pad) + 3.4rem);
+  padding-bottom: 2rem;
+}
+
+.page-my .step__inner {
+  max-width: 540px;
+}
+
+.invite-card {
+  position: relative;
+  padding: 1.35rem 1.05rem 1.4rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 245, 248, 0.92) 100%);
+  border-radius: 28px;
+  box-shadow:
+    var(--shadow-soft),
+    0 0 0 1px rgba(201, 168, 106, 0.28);
+}
+
+.invite-card__frame {
+  position: relative;
+  padding: 1.35rem 1rem 1.45rem;
+  border: 1.5px solid var(--color-accent-gold);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(252, 232, 239, 0.9) 0%, transparent 70%);
+}
+
+.invite-card__frame::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(232, 145, 168, 0.55);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.invite-card__corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  z-index: 1;
+  opacity: 0.9;
+}
+
+.invite-card__corner--tl { top: 10px; left: 10px; }
+.invite-card__corner--tr { top: 10px; right: 10px; transform: scaleX(-1); }
+.invite-card__corner--bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+.invite-card__corner--br { bottom: 10px; right: 10px; transform: scale(-1); }
+
+.invite-title {
+  margin: 0 0 1.05rem;
+  font-family: var(--font-myanmar);
+  font-size: clamp(1.35rem, 5.4vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+.page-my .date-lockup {
+  margin: 0.35rem auto 0.2rem;
+}
+
+.page-my .date-lockup__weekday,
+.page-my .date-lockup__side,
+.page-my .date-lockup__time,
+.page-my .date-lockup__day {
+  font-family: var(--font-myanmar);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.page-my .date-lockup__weekday {
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.page-my .date-lockup__side {
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.page-my .date-lockup__time {
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.invite-family {
+  margin: 0 0 0.35rem;
+}
+
+.invite-family p {
+  margin: 0;
+  font-family: var(--font-myanmar);
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--color-text-muted);
+}
+
+.invite-parents {
+  margin-top: 0.2rem !important;
+  color: var(--color-text) !important;
+  font-weight: 600;
+}
+
+.invite-name {
+  margin: 0.7rem 0 0.1rem;
+  font-family: var(--font-myanmar);
+  font-size: clamp(1.45rem, 6vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--color-primary-deep);
+}
+
+.invite-degree {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.invite-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin: 1.05rem auto;
+  max-width: 14rem;
+}
+
+.invite-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-accent-gold), transparent);
+}
+
+.invite-divider img {
+  width: 22px;
+  height: 22px;
+}
+
+.invite-divider--date {
+  margin: 1.15rem auto 0.55rem;
+  max-width: 16.5rem;
+}
+
+.invite-venue {
+  margin: 1.15rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.invite-venue strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.invite-venue span {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+.invite-status {
+  margin: 0.8rem 0 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 640px) {
+  .page-my .step {
+    align-items: center;
+    padding-top: calc(var(--page-pad) + 2.6rem);
+  }
+
+  .invite-card {
+    padding: 1.6rem 1.35rem 1.7rem;
+  }
+
+  .invite-card__frame {
+    padding: 1.7rem 1.45rem 1.75rem;
+  }
+
+  .invite-family p {
+    font-size: 1.02rem;
+  }
+}

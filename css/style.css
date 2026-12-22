@@ -47,7 +47,8 @@ button {
 .app {
   position: relative;
   min-height: 100dvh;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 /* Ambient background */
@@ -56,53 +57,7 @@ button {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 80% 60% at 20% 10%, var(--color-secondary) 0%, transparent 55%),
-    radial-gradient(ellipse 70% 50% at 90% 20%, var(--color-bg-soft) 0%, transparent 50%),
-    radial-gradient(ellipse 90% 70% at 50% 100%, var(--color-bg-deep) 0%, transparent 55%),
-    linear-gradient(180deg, var(--color-bg-soft) 0%, var(--color-bg) 45%, var(--color-secondary-soft) 100%);
-}
-
-.ambient__shape {
-  position: absolute;
-  border-radius: 50%;
-  background: var(--color-primary);
-  opacity: 0.12;
-  filter: blur(2px);
-}
-
-.ambient__shape--1 {
-  width: 220px;
-  height: 220px;
-  top: -40px;
-  left: -60px;
-}
-
-.ambient__shape--2 {
-  width: 160px;
-  height: 160px;
-  top: 30%;
-  right: -40px;
-  border-radius: 40% 60% 55% 45%;
-  opacity: 0.1;
-}
-
-.ambient__shape--3 {
-  width: 280px;
-  height: 180px;
-  bottom: -50px;
-  left: 20%;
-  border-radius: 50% 40% 60% 50%;
-  opacity: 0.14;
-}
-
-.ambient__shape--4 {
-  width: 90px;
-  height: 90px;
-  top: 55%;
-  left: 8%;
-  opacity: 0.16;
-  background: var(--color-accent-gold);
+  background: linear-gradient(180deg, #fff8fb 0%, #f8e4ec 52%, #f3d0dc 100%);
 }
 
 .ambient__hearts {
@@ -421,14 +376,12 @@ button {
 }
 
 #btn-rsvp-submit,
-#btn-wish-submit,
-#btn-wishes-continue,
 #btn-maps,
 #btn-start-rsvp {
   margin-top: 0.15rem;
 }
 
-/* Form — shared by RSVP + wishes */
+/* Form — RSVP */
 .form-group {
   text-align: left;
   margin-bottom: 0.7rem;
@@ -651,22 +604,20 @@ button {
 }
 
 /* Wishes */
-#step-wishes .love-badge {
-  width: 40px;
-  margin-bottom: 0.3rem;
+#step-thanks .lead {
+  margin-bottom: 0.85rem;
 }
 
-#step-wishes .step-title {
-  margin-bottom: 0.15rem;
+.wishes-block {
+  margin: 0.35rem 0 0.85rem;
 }
 
-#step-wishes .step-sub {
-  margin-bottom: 0.4rem;
-  font-size: 0.85rem;
-}
-
-#step-wishes .step__panel {
-  padding: 0.85rem 0.95rem 0.8rem;
+.wishes-block__title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 0.45rem;
+  color: var(--color-text);
 }
 
 .wishes-sky {
@@ -675,50 +626,52 @@ button {
   aspect-ratio: 1 / 1;
   height: auto;
   margin: 0 auto 0.65rem;
-  border-radius: 18px;
-  background: linear-gradient(
-    180deg,
-    #9ec8ef 0%,
-    #c5ddf5 32%,
-    #e8f0fa 62%,
-    #fce8ef 100%
-  );
-  border: 1px solid rgba(158, 200, 239, 0.55);
-  box-shadow: inset 0 -18px 28px rgba(232, 145, 168, 0.1);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse 48% 26% at 22% 28%, rgba(212, 107, 136, 0.08) 0%, transparent 74%),
+    radial-gradient(ellipse 44% 24% at 76% 64%, rgba(212, 107, 136, 0.07) 0%, transparent 76%),
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255, 255, 255, 0.95) 0%, transparent 62%),
+    linear-gradient(180deg, #fff8fb 0%, #fce8ef 58%, #f7d7e2 100%);
+  border: 1.5px solid var(--color-accent-gold);
+  box-shadow:
+    inset 0 0 0 6px rgba(255, 248, 251, 0.92),
+    inset 0 0 0 7px rgba(232, 145, 168, 0.35),
+    var(--shadow-soft);
   overflow: hidden;
 }
 
-/* Two nearby clouds */
 .wishes-sky::before,
 .wishes-sky::after {
   content: "";
   position: absolute;
-  pointer-events: none;
   z-index: 0;
-  background: url("../assets/love/cloud.svg") center / contain no-repeat;
-  filter: drop-shadow(0 4px 10px rgba(92, 42, 58, 0.08));
+  pointer-events: none;
+  background-color: rgba(212, 107, 136, 0.28);
+  -webkit-mask: url("../assets/love/cloud.svg") center / contain no-repeat;
+  mask: url("../assets/love/cloud.svg") center / contain no-repeat;
+  filter: blur(7px);
 }
 
 .wishes-sky::before {
-  width: 46%;
-  height: 24%;
-  left: 6%;
-  top: 22%;
-  opacity: 0.9;
-  animation: cloudDriftA 22s ease-in-out infinite alternate;
+  width: 56%;
+  height: 30%;
+  left: 2%;
+  top: 18%;
+  opacity: 0.62;
+  animation: cloudShadeDriftA 24s ease-in-out infinite alternate;
 }
 
 .wishes-sky::after {
-  width: 40%;
-  height: 20%;
-  left: 52%;
-  top: 34%;
-  opacity: 0.8;
-  animation: cloudDriftB 26s ease-in-out infinite alternate;
+  width: 50%;
+  height: 26%;
+  left: 46%;
+  top: 60%;
+  opacity: 0.52;
+  animation: cloudShadeDriftB 28s ease-in-out infinite alternate;
 }
 
 .wishes-sky.has-wishes {
-  border-color: rgba(158, 200, 239, 0.7);
+  border-color: var(--color-accent-gold);
 }
 
 .wish-float {
@@ -895,22 +848,6 @@ body.wish-modal-open {
   line-height: 1.55;
   font-style: italic;
   overflow-wrap: anywhere;
-}
-
-.wish-form {
-  text-align: left;
-  border-top: 1px solid var(--color-border);
-  padding-top: 0.65rem;
-  margin-top: 0;
-}
-
-.wish-form__title {
-  font-family: var(--font-display);
-  font-size: 0.98rem;
-  font-weight: 600;
-  margin: 0 0 0.7rem;
-  text-align: left;
-  color: var(--color-text);
 }
 
 /* Thanks */

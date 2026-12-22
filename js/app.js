@@ -99,12 +99,12 @@
 
     document.getElementById("btn-start-rsvp").addEventListener("click", () => {
       global.WeddingMusic.unlockAndPlay();
-      // When localStorage guard is on and this device already RSVP'd, skip to wishes
+      // When localStorage guard is on and this device already RSVP'd, skip to thanks
       if (
         config.rsvpLocalStorageGuard &&
         global.WeddingRsvp.loadSubmittedFlag()
       ) {
-        global.WeddingNav.goTo("wishes");
+        global.WeddingNav.goTo("thanks");
         return;
       }
       global.WeddingNav.goTo("rsvp");

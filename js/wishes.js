@@ -1,8 +1,8 @@
 (function (global) {
-  const config = global.WeddingConfig;
   let lastFocus = null;
   let escapeHandler = null;
   let cachedWishes = [];
+  let localWishes = [];
   let floatItems = [];
   let floatRaf = null;
   let floatStartedAt = 0;
@@ -26,15 +26,6 @@
     return {
       list: document.getElementById("wishes-list"),
       empty: document.getElementById("wishes-empty"),
-      form: document.getElementById("wish-form"),
-      name: document.getElementById("wish-name"),
-      message: document.getElementById("wish-message"),
-      nameError: document.getElementById("error-wish-name"),
-      messageError: document.getElementById("error-wish-message"),
-      count: document.getElementById("wish-count"),
-      submit: document.getElementById("btn-wish-submit"),
-      status: document.getElementById("wish-status"),
-      continueBtn: document.getElementById("btn-wishes-continue"),
       heading: document.getElementById("wishes-heading"),
       modal: document.getElementById("wish-modal"),
       modalName: document.getElementById("wish-modal-name"),
@@ -42,25 +33,6 @@
       modalClose: document.getElementById("wish-modal-close"),
       modalBackdrop: document.getElementById("wish-modal-backdrop"),
     };
-  }
-
-  function setStatus(text, type) {
-    const { status } = els();
-    status.textContent = text || "";
-    status.classList.remove("is-error", "is-success", "loading-dots");
-    if (type === "error") status.classList.add("is-error");
-    if (type === "success") status.classList.add("is-success");
-    if (type === "loading") status.classList.add("loading-dots");
-  }
-
-  function updateWishCount() {
-    const { message, count } = els();
-    const max = config.messageMaxLength;
-    if (message.value.length > max) {
-      message.value = message.value.slice(0, max);
-    }
-    count.textContent = message.value.length + " / " + max;
-    count.classList.toggle("is-near-limit", message.value.length > max * 0.9);
   }
 
   function stopFloatLoop() {
@@ -212,113 +184,57 @@
 
   async function loadWishes(options) {
     const keepStatus = Boolean(options && options.keepStatus);
-    const { list, empty, continueBtn } = els();
+    const { list, empty } = els();
     if (!keepStatus) {
-      setStatus("", null);
       stopFloatLoop();
       list.innerHTML = "";
       list.classList.remove("has-wishes");
       empty.textContent = "Loading wishes...";
       empty.classList.remove("is-hidden");
-      if (continueBtn) continueBtn.disabled = true;
     }
     const result = await global.WeddingApi.getApprovedWishes();
-    if (continueBtn) continueBtn.disabled = false;
     if (!result || !result.ok) {
       empty.textContent = "No wishes yet — be the first to share yours.";
-      renderWishes([]);
-      setStatus((result && result.error) || "Could not load wishes.", "error");
+      cachedWishes = mergeWishes([]);
+      renderWishes(cachedWishes);
       return;
     }
     empty.textContent = "No wishes yet — be the first to share yours.";
     const wishes = (result.data && result.data.wishes) || [];
-    cachedWishes = wishes.slice();
+    cachedWishes = mergeWishes(wishes);
     renderWishes(cachedWishes);
   }
 
-  function prefillName() {
-    const rsvp = global.WeddingRsvp.getState();
-    const { name } = els();
-    if (!name.value && rsvp.guestName) {
-      name.value = rsvp.guestName;
-    }
+  function wishKey(wish) {
+    return String((wish && wish.guest_name) || "") + "\n" + String((wish && wish.wish_message) || "");
   }
 
-  function validate() {
-    const { name, message, nameError, messageError } = els();
-    let ok = true;
-    if (!name.value.trim()) {
-      nameError.textContent = "Please enter your name.";
-      ok = false;
-    } else {
-      nameError.textContent = "";
-    }
-    if (!message.value.trim()) {
-      messageError.textContent = "Please write a wish.";
-      ok = false;
-    } else {
-      messageError.textContent = "";
-    }
-    return ok;
-  }
-
-  async function handleSubmit(event) {
-    event.preventDefault();
-    if (!validate()) return;
-
-    const { name, message, submit } = els();
-    const guestName = name.value.trim();
-    const wishMessage = message.value.trim();
-    submit.disabled = true;
-    submit.textContent = "Sending...";
-    setStatus("", null);
-
-    const result = await global.WeddingApi.submitWish({
-      guest_name: guestName,
-      wish_message: wishMessage,
-      status: "approved",
+  function mergeWishes(serverWishes) {
+    const seen = {};
+    const merged = [];
+    localWishes.concat(Array.isArray(serverWishes) ? serverWishes : []).forEach((wish) => {
+      const key = wishKey(wish);
+      if (!key.trim() || seen[key]) return;
+      seen[key] = true;
+      merged.push(wish);
     });
+    return merged;
+  }
 
-    submit.disabled = false;
-    submit.textContent = "Send Wish";
-
-    if (!result || !result.ok) {
-      setStatus((result && result.error) || "Could not send wish. Please try again.", "error");
-      return;
-    }
-
-    message.value = "";
-    updateWishCount();
-    setStatus(config.copy.wishThanks, "success");
-
-    const newWish = {
-      guest_name: guestName,
-      wish_message: wishMessage,
-      submitted_at: new Date().toISOString(),
-    };
-    cachedWishes = [newWish].concat(cachedWishes);
-    renderWishes(cachedWishes);
-    loadWishes({ keepStatus: true });
+  function addLocalWish(wish) {
+    if (!wish || !wish.guest_name || !wish.wish_message) return;
+    localWishes = mergeWishes([wish].concat(localWishes));
   }
 
   function init() {
-    const { form, message, continueBtn, heading, modalClose, modalBackdrop } = els();
-    heading.textContent = config.copy.wishesHeading;
-    message.maxLength = config.messageMaxLength;
-    message.addEventListener("input", updateWishCount);
-    updateWishCount();
-    form.addEventListener("submit", handleSubmit);
-    continueBtn.addEventListener("click", () => {
-      closeWishModal();
-      global.WeddingNav.goTo("thanks");
-    });
+    const { heading, modalClose, modalBackdrop } = els();
+    heading.textContent = global.WeddingConfig.copy.wishesHeading;
 
     if (modalClose) modalClose.addEventListener("click", closeWishModal);
     if (modalBackdrop) modalBackdrop.addEventListener("click", closeWishModal);
 
     global.WeddingNav.onChange((step) => {
-      if (step === "wishes") {
-        prefillName();
+      if (step === "thanks") {
         loadWishes();
       } else {
         closeWishModal();
@@ -330,5 +246,6 @@
   global.WeddingWishes = {
     init,
     loadWishes,
+    addLocalWish,
   };
 })(window);

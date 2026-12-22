@@ -127,6 +127,7 @@
       }
     }
 
+    updateMessageCount();
     return ok;
   }
 
@@ -155,7 +156,7 @@
     name.value = "";
     message.value = "";
     state.message = "";
-    // Keep guestName + attendance in state for wishes prefill and thank-you copy
+    // Keep guestName + attendance in state for thank-you copy
     setAttendance("accepted");
     updateMessageCount();
   }
@@ -169,7 +170,7 @@
     const { submit } = els();
     state.submitted = true;
     setStatus(
-      "You've already sent your RSVP from this device. Tap Submit RSVP to leave a wish.",
+      "You've already sent your RSVP from this device.",
       "success"
     );
     submit.textContent = "Submit RSVP";
@@ -178,9 +179,9 @@
   async function handleSubmit(event) {
     event.preventDefault();
 
-    // Guard on + already submitted → skip sheet write and open wishes
+    // Guard on + already submitted → skip sheet write and open thank you
     if (hasSubmittedUnderGuard()) {
-      await global.WeddingNav.goTo("wishes");
+      await global.WeddingNav.goTo("thanks");
       return;
     }
 
@@ -195,14 +196,31 @@
 
     setSubmitting(true);
     const result = await global.WeddingApi.submitRsvp(payload);
-    setSubmitting(false);
 
     if (!result || !result.ok) {
+      setSubmitting(false);
       setStatus((result && result.error) || "Something went wrong. Please try again.", "error");
       return;
     }
 
     markSubmitted(Boolean(result.demo));
+
+    if (payload.message) {
+      const wishResult = await global.WeddingApi.submitWish({
+        guest_name: payload.guest_name,
+        wish_message: payload.message,
+        status: "approved",
+      });
+      if (wishResult && wishResult.ok && global.WeddingWishes) {
+        global.WeddingWishes.addLocalWish({
+          guest_name: payload.guest_name,
+          wish_message: payload.message,
+          submitted_at: new Date().toISOString(),
+        });
+      }
+    }
+
+    setSubmitting(false);
     setStatus(
       result.demo
         ? "RSVP saved locally (demo mode — configure apiUrl for Google Sheets)."
@@ -210,7 +228,7 @@
       "success"
     );
     clearFormAfterSuccess();
-    await global.WeddingNav.goTo("wishes", { fromRsvp: true });
+    await global.WeddingNav.goTo("thanks", { fromRsvp: true });
   }
 
   function init() {
@@ -262,6 +280,7 @@
     });
 
     message.addEventListener("input", updateMessageCount);
+    message.addEventListener("change", updateMessageCount);
     updateMessageCount();
     setAttendance("accepted");
     updateGuestCountUI();

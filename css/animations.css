@@ -70,49 +70,6 @@
 }
 
 /* Ambient motion */
-.ambient__shape--1 {
-  animation: driftA 18s ease-in-out infinite alternate;
-}
-
-.ambient__shape--2 {
-  animation: driftB 22s ease-in-out infinite alternate;
-}
-
-.ambient__shape--3 {
-  animation: driftC 20s ease-in-out infinite alternate;
-}
-
-.ambient__shape--4 {
-  animation: driftA 14s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes driftA {
-  from {
-    transform: translate(0, 0) scale(1);
-  }
-  to {
-    transform: translate(24px, 18px) scale(1.06);
-  }
-}
-
-@keyframes driftB {
-  from {
-    transform: translate(0, 0) rotate(0deg);
-  }
-  to {
-    transform: translate(-20px, 30px) rotate(12deg);
-  }
-}
-
-@keyframes driftC {
-  from {
-    transform: translate(0, 0);
-  }
-  to {
-    transform: translate(16px, -12px);
-  }
-}
-
 .ambient__heart {
   animation: floatHeart 10s ease-in-out infinite;
 }
@@ -188,21 +145,21 @@
   }
 }
 
-@keyframes cloudDriftA {
+@keyframes cloudShadeDriftA {
   from {
-    transform: translateX(0) translateY(0);
+    transform: translate(0, 0);
   }
   to {
-    transform: translateX(5%) translateY(2%);
+    transform: translate(10px, 6px);
   }
 }
 
-@keyframes cloudDriftB {
+@keyframes cloudShadeDriftB {
   from {
-    transform: translateX(0) translateY(0);
+    transform: translate(0, 0);
   }
   to {
-    transform: translateX(-4%) translateY(-2%);
+    transform: translate(-12px, -5px);
   }
 }
 

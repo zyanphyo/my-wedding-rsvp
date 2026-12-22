@@ -29,9 +29,16 @@
   function updateUI(muted) {
     if (!toggleBtn) return;
     toggleBtn.setAttribute("aria-pressed", muted ? "true" : "false");
+    const myanmar = document.documentElement.lang === "my";
     toggleBtn.setAttribute(
       "aria-label",
-      muted ? "Unmute background music" : "Mute background music"
+      myanmar
+        ? muted
+          ? "နောက်ခံတေးဂီတ ဖွင့်ရန်"
+          : "နောက်ခံတေးဂီတ ပိတ်ရန်"
+        : muted
+          ? "Unmute background music"
+          : "Mute background music"
     );
     if (iconOn && iconOff) {
       iconOn.classList.toggle("is-hidden", muted);
@@ -105,7 +112,7 @@
 
     if (!audio || !toggleBtn) return;
 
-    audio.src = config.musicPath;
+    audio.src = new URL(config.musicPath, window.location.origin + "/").href;
     audio.loop = true;
     audio.preload = "auto";
     audio.setAttribute("playsinline", "");

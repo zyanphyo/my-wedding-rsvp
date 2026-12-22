@@ -17,7 +17,7 @@ window.WeddingConfig = Object.freeze({
 
   /**
    * When true, after a successful RSVP this device skips posting again
-   * and Submit RSVP only continues to wishes (uses localStorage).
+   * and Submit RSVP only continues to thank you (uses localStorage).
    * Set false while testing so every submit writes to the sheet.
    */
   rsvpLocalStorageGuard: true,
@@ -42,8 +42,8 @@ window.WeddingConfig = Object.freeze({
     acceptLabel: "Joyfully Accept",
     declineLabel: "Regretfully Decline",
     guestCountPrompt: "How many guests will be joining us, including yourself?",
-    messagePrompt: "Would you like to leave us a message?",
-    wishesHeading: "Send Your Wishes to the Happy Couple",
+    messagePrompt: "Would you like to leave us a wish?",
+    wishesHeading: "Wishes from friends & family",
     wishThanks:
       "Thank you for sharing your lovely wishes!",
     thanksAcceptTitle: "Thank You for Your RSVP!",

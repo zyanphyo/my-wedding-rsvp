@@ -1,5 +1,5 @@
 (function (global) {
-  const STEP_ORDER = ["welcome", "rsvp", "wishes", "thanks"];
+  const STEP_ORDER = ["welcome", "rsvp", "thanks"];
   let current = "welcome";
   let transitioning = false;
   const listeners = [];
