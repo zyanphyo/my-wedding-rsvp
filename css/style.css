@@ -81,8 +81,8 @@ button {
 /* Top controls */
 .step-back {
   position: fixed;
-  top: 1rem;
-  left: 1rem;
+  top: max(1rem, calc(env(safe-area-inset-top, 0px) + 0.45rem));
+  left: max(1rem, calc(env(safe-area-inset-left, 0px) + 0.55rem));
   z-index: 50;
   min-height: 44px;
   padding: 0 1rem 0 0.7rem;
@@ -120,8 +120,8 @@ button {
 
 .music-toggle {
   position: fixed;
-  top: 1rem;
-  right: 1rem;
+  top: max(1rem, calc(env(safe-area-inset-top, 0px) + 0.45rem));
+  right: max(1rem, calc(env(safe-area-inset-right, 0px) + 0.55rem));
   z-index: 50;
   width: 44px;
   height: 44px;
@@ -174,11 +174,123 @@ button {
   display: flex;
 }
 
-/* Welcome stays vertically centered on mobile */
+/* Welcome is a full-screen photo landing */
 #step-welcome {
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+  min-height: 100dvh;
+}
+
+body:has(#step-welcome.is-active) .ambient {
+  opacity: 0;
+}
+
+.welcome-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+.welcome-hero__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 33% 74%;
+  filter: blur(0.5px);
+  transform: scale(1.08);
+}
+
+.welcome-hero__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10, 18, 12, 0.42) 0%, rgba(10, 18, 12, 0.22) 40%, rgba(10, 18, 12, 0.18) 62%, rgba(10, 18, 12, 0.48) 100%);
+  pointer-events: none;
+}
+
+.welcome-hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100dvh;
+  width: min(100%, 34rem);
+  margin: 0 auto;
+  padding: 4.15rem 1rem 1rem;
+  text-align: center;
+  color: #fff;
+}
+
+.welcome-hero__bottom {
+  margin-top: auto;
+}
+
+#step-welcome .couple-names {
+  font-size: clamp(1.85rem, 6.4vw, 2.55rem);
+}
+
+#step-welcome .eyebrow {
+  color: #f0d7a2;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+}
+
+#step-welcome .couple-names {
+  color: #fff;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+  margin-bottom: 0;
+}
+
+.welcome-divider {
+  display: flex;
   align-items: center;
-  padding-top: var(--page-pad);
-  padding-bottom: var(--page-pad);
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 0.5rem auto 0.2rem;
+  max-width: 11.5rem;
+}
+
+.welcome-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(240, 215, 162, 0.95), transparent);
+}
+
+.welcome-divider img {
+  width: 16px;
+  height: 16px;
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.4));
+}
+
+#step-welcome .date-lockup {
+  color: #fff;
+  margin: 0.2rem auto 0.35rem;
+}
+
+#step-welcome .date-lockup__day {
+  font-size: clamp(2rem, 7vw, 2.55rem);
+}
+
+#step-welcome .date-lockup__side::before,
+#step-welcome .date-lockup__side::after {
+  background: rgba(255, 255, 255, 0.82);
+}
+
+#step-welcome .lead {
+  color: #fff;
+  margin: 0 0 0.7rem;
+  font-size: 0.98rem;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+}
+
+#step-welcome .btn-stack {
+  width: min(100%, 22rem);
+  margin: 0 auto;
 }
 
 .step__inner {

@@ -3,9 +3,29 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Wedding RSVP for Zay Yar Phyo & Su Nandar Aung — January 17, 2027" />
-  <title>Zay & Su | Wedding RSVP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description"
+    content="With love and joy, Zay Yar Phyo and Su Nandar Aung invite you to celebrate their wedding on January 17, 2027." />
+  <title>Wedding Invitation | Zay Yar Phyo &amp; Su Nandar Aung</title>
+  <link rel="canonical" href="https://zayandsu-wedding.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Zay Yar Phyo &amp; Su Nandar Aung Wedding" />
+  <meta property="og:url" content="https://zayandsu-wedding.vercel.app/" />
+  <meta property="og:title" content="Wedding Invitation | Zay Yar Phyo &amp; Su Nandar Aung" />
+  <meta property="og:description"
+    content="With love and joy, Zay Yar Phyo and Su Nandar Aung invite you to celebrate their wedding on January 17, 2027." />
+  <meta property="og:image" content="https://zayandsu-wedding.vercel.app/assets/images/og-en.jpg" />
+  <meta property="og:image:secure_url" content="https://zayandsu-wedding.vercel.app/assets/images/og-en.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="576" />
+  <meta property="og:image:alt" content="Zay Yar Phyo and Su Nandar Aung walking together on their wedding day" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Wedding Invitation | Zay Yar Phyo &amp; Su Nandar Aung" />
+  <meta name="twitter:description"
+    content="With love and joy, Zay Yar Phyo and Su Nandar Aung invite you to celebrate their wedding on January 17, 2027." />
+  <meta name="twitter:image" content="https://zayandsu-wedding.vercel.app/assets/images/og-en.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -52,30 +72,41 @@
     <main class="steps" id="steps">
       <!-- Welcome -->
       <section class="step is-active" data-step="welcome" id="step-welcome" aria-label="Welcome">
-        <div class="step__inner">
-          <div class="step__panel">
-            <img class="love-badge" src="assets/love/hearts-pair.svg" alt="" />
-            <p class="eyebrow">Wedding Invitation</p>
-            <h1 class="couple-names">
-              <span id="welcome-groom">Zay Yar Phyo</span>
-              <span>&amp;</span>
-              <span id="welcome-bride">Su Nandar Aung</span>
-            </h1>
-            <div class="date-lockup" id="welcome-date" aria-label="January 17, 2027">
-              <p class="date-lockup__weekday" id="welcome-weekday">Sunday</p>
-              <div class="date-lockup__row">
-                <span class="date-lockup__side" id="welcome-month">January</span>
-                <span class="date-lockup__day" id="welcome-day">17</span>
-                <span class="date-lockup__side" id="welcome-year">2027</span>
+        <div class="welcome-hero">
+          <img class="welcome-hero__photo" src="assets/images/landing.jpg"
+            alt="Zay Yar Phyo and Su Nandar Aung walking together on their wedding day" />
+          <div class="welcome-hero__shade" aria-hidden="true"></div>
+          <div class="welcome-hero__content">
+            <div class="welcome-hero__top">
+              <p class="eyebrow">Wedding Invitation</p>
+              <h1 class="couple-names">
+                <span id="welcome-groom">Zay Yar Phyo</span>
+                <span>&amp;</span>
+                <span id="welcome-bride">Su Nandar Aung</span>
+              </h1>
+              <div class="welcome-divider" aria-hidden="true">
+                <span></span>
+                <img src="assets/love/heart.svg" alt="" />
+                <span></span>
               </div>
-              <p class="date-lockup__time" id="welcome-time">10:00 AM – 13:00 PM</p>
+              <div class="date-lockup" id="welcome-date" aria-label="January 17, 2027">
+                <p class="date-lockup__weekday" id="welcome-weekday">Sunday</p>
+                <div class="date-lockup__row">
+                  <span class="date-lockup__side" id="welcome-month">January</span>
+                  <span class="date-lockup__day" id="welcome-day">17</span>
+                  <span class="date-lockup__side" id="welcome-year">2027</span>
+                </div>
+                <p class="date-lockup__time" id="welcome-time">10:00 AM – 13:00 PM</p>
+              </div>
             </div>
-            <p class="lead" id="welcome-message"></p>
-            <div class="btn-stack">
-              <button type="button" class="btn btn--primary" id="btn-start-rsvp">
-                Accept Invitation
-              </button>
-              <a class="btn btn-invite-my" href="/my/">မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ</a>
+            <div class="welcome-hero__bottom">
+              <p class="lead" id="welcome-message"></p>
+              <div class="btn-stack">
+                <button type="button" class="btn btn--primary" id="btn-start-rsvp">
+                  Accept Invitation
+                </button>
+                <a class="btn btn-invite-my" href="/my/">မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ</a>
+              </div>
             </div>
           </div>
         </div>
@@ -100,7 +131,8 @@
               <div class="form-group">
                 <label class="form-label" id="label-attendance">Will you be joining our celebration?</label>
                 <div class="attendance-options" role="group" aria-labelledby="label-attendance">
-                  <button type="button" class="attendance-option is-selected" data-attendance="accepted" id="btn-accept">
+                  <button type="button" class="attendance-option is-selected" data-attendance="accepted"
+                    id="btn-accept">
                     <span class="attendance-option__icon">
                       <img src="assets/love/heart.svg" alt="" />
                     </span>
@@ -194,14 +226,7 @@
     <div id="confetti-layer" aria-hidden="true"></div>
   </div>
 
-  <div
-    class="wish-modal"
-    id="wish-modal"
-    hidden
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="wish-modal-name"
-  >
+  <div class="wish-modal" id="wish-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wish-modal-name">
     <button type="button" class="wish-modal__backdrop" id="wish-modal-backdrop" aria-label="Close wish"></button>
     <div class="wish-modal__dialog">
       <button type="button" class="wish-modal__close" id="wish-modal-close" aria-label="Close">

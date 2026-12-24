@@ -1,3 +1,66 @@
+@media (max-width: 639px) {
+  body:has(#step-welcome.is-active),
+  body:has(#step-welcome.is-active) .app {
+    min-height: 100svh;
+    min-height: 100dvh;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  body:has(#step-welcome.is-active) .steps,
+  #step-welcome,
+  .welcome-hero,
+  .welcome-hero__content {
+    height: auto;
+    min-height: 100svh;
+    min-height: 100dvh;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .welcome-hero {
+    overflow: hidden;
+  }
+
+  .welcome-hero__content {
+    padding:
+      max(3.7rem, calc(env(safe-area-inset-top, 0px) + 2.75rem))
+      max(0.85rem, env(safe-area-inset-right, 0px))
+      max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + 0.85rem))
+      max(0.85rem, env(safe-area-inset-left, 0px));
+  }
+
+  #step-welcome .couple-names {
+    font-size: clamp(1.55rem, 7.2vw, 1.95rem);
+  }
+
+  .welcome-divider {
+    margin: 0.35rem auto 0.1rem;
+    max-width: 10rem;
+    gap: 0.45rem;
+  }
+
+  .welcome-divider img {
+    width: 14px;
+    height: 14px;
+  }
+
+  #step-welcome .date-lockup {
+    margin: 0.15rem auto 0;
+  }
+
+  #step-welcome .date-lockup__day {
+    font-size: clamp(1.7rem, 8vw, 2.1rem);
+  }
+
+  #step-welcome .lead {
+    font-size: 0.9rem;
+    margin-bottom: 0.55rem;
+  }
+}
+
 @media (min-width: 640px) {
   :root {
     --page-pad: 2rem;
@@ -7,6 +70,23 @@
   .step {
     align-items: center;
     padding: calc(var(--page-pad) + 2.5rem) var(--page-pad) 2rem;
+  }
+
+  #step-welcome {
+    align-items: stretch;
+    padding: 0;
+  }
+
+  .welcome-hero__photo {
+    object-position: 50% 58%;
+  }
+
+  .welcome-hero__content {
+    padding: 5.2rem 2rem 2rem;
+  }
+
+  #step-welcome .couple-names {
+    font-size: clamp(2.2rem, 4vw, 2.85rem);
   }
 
   .step__panel {
@@ -58,6 +138,30 @@
     padding-top: 3.5rem;
     padding-bottom: 1.5rem;
     align-items: flex-start;
+  }
+
+  #step-welcome {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .welcome-hero__content {
+    padding-top: max(3.4rem, calc(env(safe-area-inset-top, 0px) + 2.4rem));
+    padding-right: max(2rem, env(safe-area-inset-right, 0px));
+    padding-bottom: max(0.85rem, calc(env(safe-area-inset-bottom, 0px) + 0.65rem));
+    padding-left: max(2rem, env(safe-area-inset-left, 0px));
+  }
+
+  #step-welcome .couple-names {
+    font-size: clamp(1.7rem, 5vw, 2.2rem);
+  }
+
+  #step-welcome .date-lockup {
+    margin: 0.3rem auto 0.4rem;
+  }
+
+  #step-welcome .lead {
+    margin-bottom: 0.7rem;
   }
 
   .love-badge {
