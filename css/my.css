@@ -223,11 +223,22 @@ body.page-my {
 }
 
 .gift-heading {
-  margin-bottom: 0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0 0 0.7rem;
+}
+
+.gift-title {
+  margin: 0;
+  letter-spacing: 0;
 }
 
 .gift-heading img {
-  width: 18px;
+  width: 22px;
+  height: auto;
+  flex-shrink: 0;
 }
 
 .gift-panel {
