@@ -1,37 +1,22 @@
 @media (max-width: 639px) {
-  html,
-  body {
+  html {
     height: auto;
     overflow-x: hidden;
     overflow-y: auto;
   }
 
-  body:has(#step-welcome.is-active),
-  body:has(#step-welcome.is-active) .app {
-    min-height: 100svh;
-    min-height: 100dvh;
+  body,
+  .app,
+  .steps,
+  #step-welcome,
+  .welcome-hero {
     height: auto;
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-
-  body:has(#step-welcome.is-active) .app {
+    max-height: none;
     overflow: visible;
   }
 
   body:has(#step-welcome.is-active) .ambient {
     opacity: 1;
-  }
-
-  body:has(#step-welcome.is-active) .steps,
-  #step-welcome,
-  .welcome-hero {
-    height: auto;
-    min-height: 100svh;
-    min-height: 100dvh;
-    max-height: none;
-    overflow: visible;
   }
 
   .welcome-hero {
@@ -195,6 +180,15 @@
     --step-max-width: 480px;
   }
 
+  body:has(#step-welcome.is-active) {
+    overflow: hidden;
+  }
+
+  body:has(#step-welcome.is-active) .app {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
   .step {
     align-items: center;
     padding: calc(var(--page-pad) + 2.5rem) var(--page-pad) 2rem;
@@ -261,7 +255,7 @@
   }
 }
 
-@media (max-height: 700px) and (orientation: landscape) {
+@media (max-width: 960px) and (max-height: 700px) and (orientation: landscape) {
   .step {
     padding-top: 3.5rem;
     padding-bottom: 1.5rem;
