@@ -1,4 +1,11 @@
 @media (max-width: 639px) {
+  html,
+  body {
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
   body:has(#step-welcome.is-active),
   body:has(#step-welcome.is-active) .app {
     min-height: 100svh;
@@ -7,6 +14,10 @@
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
+  }
+
+  body:has(#step-welcome.is-active) .app {
+    overflow: visible;
   }
 
   body:has(#step-welcome.is-active) .ambient {
@@ -65,7 +76,7 @@
     overflow: visible;
     width: 100%;
     margin: 0;
-    padding: 0.15rem 1rem 4rem;
+    padding: 0.15rem 1rem 8rem;
     color: var(--color-text);
     background: none;
     border: none;
@@ -260,13 +271,21 @@
   #step-welcome {
     padding: 0;
     align-items: stretch;
+    height: auto;
+    overflow: visible;
+  }
+
+  .welcome-hero {
+    height: auto;
+    overflow: visible;
   }
 
   .welcome-hero__content {
-    padding-top: max(3.4rem, calc(env(safe-area-inset-top, 0px) + 2.4rem));
-    padding-right: max(2rem, env(safe-area-inset-right, 0px));
-    padding-bottom: max(0.85rem, calc(env(safe-area-inset-bottom, 0px) + 0.65rem));
-    padding-left: max(2rem, env(safe-area-inset-left, 0px));
+    min-height: auto;
+    padding-top: 3.4rem;
+    padding-right: 2rem;
+    padding-bottom: 6rem;
+    padding-left: 2rem;
   }
 
   #step-welcome .couple-names {
