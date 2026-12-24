@@ -65,11 +65,7 @@
     overflow: visible;
     width: 100%;
     margin: 0;
-    padding:
-      0.15rem
-      max(1rem, env(safe-area-inset-right, 0px))
-      max(1.15rem, calc(env(safe-area-inset-bottom, 0px) + 0.7rem))
-      max(1rem, env(safe-area-inset-left, 0px));
+    padding: 0.15rem 1rem 4rem;
     color: var(--color-text);
     background: none;
     border: none;
@@ -145,12 +141,6 @@
 }
 
 @media (max-width: 639px) and (max-height: 720px) {
-  .welcome-hero__photo,
-  .welcome-hero__shade {
-    height: 36svh;
-    height: 36dvh;
-  }
-
   .welcome-hearts {
     width: 42px;
     margin-bottom: 0.15rem;
@@ -173,10 +163,6 @@
 
   #step-welcome .lead {
     margin-bottom: 0.4rem;
-  }
-
-  .welcome-hero__content {
-    padding-bottom: max(0.7rem, calc(env(safe-area-inset-bottom, 0px) + 0.4rem));
   }
 
   #step-welcome .eyebrow {

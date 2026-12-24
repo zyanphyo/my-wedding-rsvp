@@ -1,4 +1,4 @@
-/* Myanmar invitation route — same pink theme, bordered card */
+/* Myanmar invitation route — same pink theme, double-line border */
 
 @font-face {
   font-family: "NK SSmart2";
@@ -34,22 +34,17 @@ body.page-my {
 
 .invite-card {
   position: relative;
-  padding: 1.35rem 1.05rem 1.4rem;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 245, 248, 0.92) 100%);
-  border-radius: 28px;
-  box-shadow:
-    var(--shadow-soft),
-    0 0 0 1px rgba(201, 168, 106, 0.28);
+  padding: 0;
+  background: #fff;
+  border-radius: 20px;
 }
 
 .invite-card__frame {
   position: relative;
-  padding: 1.35rem 1rem 1.45rem;
+  padding: 1.45rem 1.15rem 1.5rem;
   border: 1.5px solid var(--color-accent-gold);
   border-radius: 20px;
-  background:
-    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(252, 232, 239, 0.9) 0%, transparent 70%);
+  background: #fff;
 }
 
 .invite-card__frame::before {
@@ -435,10 +430,6 @@ body.page-my {
   .page-my .step {
     align-items: center;
     padding: 1.25rem;
-  }
-
-  .invite-card {
-    padding: 1.6rem 1.35rem 1.7rem;
   }
 
   .invite-card__frame {
