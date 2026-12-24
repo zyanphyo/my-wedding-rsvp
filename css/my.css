@@ -88,6 +88,21 @@ body.page-my {
   padding-bottom: 1.5rem;
 }
 
+.details-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-bottom: 0.7rem;
+  letter-spacing: 0;
+}
+
+.details-title img {
+  width: 18px;
+  height: auto;
+  flex-shrink: 0;
+}
+
 .invite-details {
   margin: 0 auto;
   max-width: 24rem;

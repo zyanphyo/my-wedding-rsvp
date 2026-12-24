@@ -93,8 +93,8 @@
               <p class="invite-request" id="invite-request">တို့၏ မင်္ဂလာဧည့်ခံပွဲ သို့ ကြွရောက်ပါရန်<br />နှစ်ဖက်သော
                 မိဘများနှင့် မင်္ဂလာမောင်နှံတို့ မှ<br />ခင်မင်ရင်းနှီးစွာဖိတ်ကြားအပ်ပါသည်။</p>
               <p class="invite-status is-hidden" id="invite-status" hidden></p>
-              <button class="section-jump" type="button" data-scroll-target="details-card" aria-label="မင်္ဂလာအစီအစဉ်">
-                <span class="section-jump__label">မင်္ဂလာအစီအစဉ်</span>
+              <button class="section-jump" type="button" data-scroll-target="date-card" aria-label="မင်္ဂလာနေ့ရက်">
+                <span class="section-jump__label">မင်္ဂလာနေ့ရက်</span>
                 <span class="section-jump__arrows" aria-hidden="true">
                   <svg class="section-jump__chevron" viewBox="0 0 24 24" fill="none">
                     <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
@@ -109,29 +109,79 @@
             </div>
           </article>
 
-          <article class="invite-card details-card" id="details-card">
+          <!-- Combined programme card heading, kept for reference
+          <img class="love-badge" src="/assets/love/hearts-pair.svg" alt="" />
+          <h2 class="invite-title" id="details-title">မင်္ဂလာအစီအစဉ်</h2>
+          -->
+
+          <article class="invite-card details-card" id="date-card">
             <div class="invite-card__frame">
-
-              <img class="love-badge" src="/assets/love/hearts-pair.svg" alt="" />
-              <h2 class="invite-title" id="details-title">မင်္ဂလာအစီအစဉ်</h2>
-
-              <div class="invite-details" id="invite-details">
+              <h2 class="invite-title details-title" id="date-title">
+                <img src="/assets/love/heart.svg" alt="" />
+                မင်္ဂလာနေ့ရက်
+                <img src="/assets/love/heart.svg" alt="" />
+              </h2>
+              <div class="invite-details">
                 <div class="invite-detail">
-                  <p class="invite-detail__label"><img src="/assets/love/heart.svg" alt="" />မင်္ဂလာနေ့ရက်<img
-                      src="/assets/love/heart.svg" alt="" /></p>
                   <p class="invite-detail__value">၁၃၈၈ ခုနှစ်၊ ပြသိုလဆန်း ၁၀ ရက်၊ တနင်္ဂနွေနေ့။<br />၁၇ ရက်၊ ဇန်နဝါရီလ၊
                     ၂၀၂၇။</p>
                 </div>
+              </div>
+              <button class="section-jump" type="button" data-scroll-target="time-card" aria-label="မင်္ဂလာအချိန်">
+                <span class="section-jump__label">မင်္ဂလာအချိန်</span>
+                <span class="section-jump__arrows" aria-hidden="true">
+                  <svg class="section-jump__chevron" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                  <svg class="section-jump__chevron" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </article>
+
+          <article class="invite-card details-card" id="time-card">
+            <div class="invite-card__frame">
+              <h2 class="invite-title details-title" id="time-title">
+                <img src="/assets/love/heart.svg" alt="" />
+                မင်္ဂလာအချိန်
+                <img src="/assets/love/heart.svg" alt="" />
+              </h2>
+              <div class="invite-details">
                 <div class="invite-detail">
-                  <p class="invite-detail__label"><img src="/assets/love/heart.svg" alt="" />မင်္ဂလာအချိန်<img
-                      src="/assets/love/heart.svg" alt="" /></p>
                   <p class="invite-detail__value">နံနက် (၈) နာရီ မှ နံနက် (၁၂) နာရီ အထိ။</p>
                   <p class="invite-detail__place">(Malaysia)</p>
                   <p class="invite-detail__value">နံနက် (၁၀) နာရီ မှ နေ့လည် (၁) နာရီ အထိ။</p>
                 </div>
+              </div>
+              <button class="section-jump" type="button" data-scroll-target="place-card" aria-label="မင်္ဂလာနေရာ">
+                <span class="section-jump__label">မင်္ဂလာနေရာ</span>
+                <span class="section-jump__arrows" aria-hidden="true">
+                  <svg class="section-jump__chevron" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                  <svg class="section-jump__chevron" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </article>
+
+          <article class="invite-card details-card" id="place-card">
+            <div class="invite-card__frame">
+              <h2 class="invite-title details-title" id="place-title">
+                <img src="/assets/love/heart.svg" alt="" />
+                မင်္ဂလာနေရာ
+                <img src="/assets/love/heart.svg" alt="" />
+              </h2>
+              <div class="invite-details">
                 <div class="invite-detail">
-                  <p class="invite-detail__label"><img src="/assets/love/heart.svg" alt="" />မင်္ဂလာနေရာ<img
-                      src="/assets/love/heart.svg" alt="" /></p>
                   <p class="invite-detail__value">မွန်ပြည်နယ်၊ သံဖြူဇရပ်မြို့၊<br />ကြံ့ခိုင်ရေးရက်ကွက်၊ ယုဇနလမ်းနေ</p>
                   <p class="invite-detail__value">ဦးထွန်းဝေ + ဒေါ်မြင့်အေး တို့၏ မင်္ဂလာနေအိမ်။</p>
                   <p class="invite-detail__place">(Malaysia)</p>
