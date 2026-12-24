@@ -322,6 +322,14 @@ button {
   font-size: 0.9rem;
 }
 
+@font-face {
+  font-family: "NK SSmart2";
+  src: url("../assets/fonts/NK_SSmart2.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Buttons — one consistent primary style */
 .btn {
   display: inline-flex;
@@ -373,6 +381,14 @@ button {
   flex-direction: column;
   gap: 0.55rem;
   margin-top: 0.15rem;
+}
+
+.btn-invite-my {
+  font-family: "NK SSmart2", "Noto Serif Myanmar", serif;
+  font-size: 1.02rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.7;
 }
 
 #btn-rsvp-submit,

@@ -26,6 +26,7 @@ window.WeddingConfig = Object.freeze({
   apiUrl: "https://script.google.com/macros/s/AKfycbxJFsAlxh2vRmrXUi4IFzxQyGOBetiC0lFe4Yw2iIFzeCDkGBS2h1X56H5kF6zJbD_WcQ/exec",
 
   musicPath: "assets/audio/background.mp3",
+  musicPathMy: "assets/audio/background-my.mp3",
   musicVolume: 0.5,
   musicEnabledByDefault: true,
 

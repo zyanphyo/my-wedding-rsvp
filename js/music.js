@@ -7,7 +7,19 @@
   let unlocked = false;
   let gestureBound = false;
 
+  function isMyPage() {
+    return document.body.classList.contains("page-my");
+  }
+
+  function musicSrc() {
+    const path = isMyPage()
+      ? config.musicPathMy || config.musicPath
+      : config.musicPath;
+    return new URL(path, window.location.origin + "/").href;
+  }
+
   function isMuted() {
+    if (isMyPage()) return false;
     const key = config.storageKeys.musicMuted;
     const stored = localStorage.getItem(key);
     if (stored === null) {
@@ -110,9 +122,10 @@
     iconOn = document.getElementById("music-icon-on");
     iconOff = document.getElementById("music-icon-off");
 
-    if (!audio || !toggleBtn) return;
+    if (!audio) return;
+    if (!isMyPage() && !toggleBtn) return;
 
-    audio.src = new URL(config.musicPath, window.location.origin + "/").href;
+    audio.src = musicSrc();
     audio.loop = true;
     audio.preload = "auto";
     audio.setAttribute("playsinline", "");
@@ -120,14 +133,16 @@
     audio.muted = isMuted();
     updateUI(isMuted());
 
-    toggleBtn.addEventListener("click", () => {
-      const nextMuted = !isMuted();
-      unlocked = true;
-      setMuted(nextMuted);
-      if (!nextMuted) {
-        audio.play().catch(() => {});
-      }
-    });
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        const nextMuted = !isMuted();
+        unlocked = true;
+        setMuted(nextMuted);
+        if (!nextMuted) {
+          audio.play().catch(() => {});
+        }
+      });
+    }
 
     tryAutoplay();
   }

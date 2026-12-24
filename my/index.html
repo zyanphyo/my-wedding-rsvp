@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="ဇေယျာဖြိုး နှင့် စုနန္ဒာအောင် မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ — ၁၇ ဇန်နဝါရီ ၂၀၂၇" />
+  <meta name="description" content="ဇေယျာဖြိုး နှင့် စုနန္ဒာအောင် မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ — ၁၇ ဇန်နဝါရီလ ၂၀၂၇" />
   <title>ဇေယျာဖြိုး နှင့် စုနန္ဒာအောင် | မင်္ဂလာဖိတ်စာ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,7 +24,8 @@
     <div class="ambient" aria-hidden="true">
       <div class="ambient__hearts">
         <img class="ambient__heart" style="top: 12%; left: 18%" src="/assets/love/heart.svg" alt="" />
-        <img class="ambient__heart ambient__heart--lg" style="top: 22%; right: 14%" src="/assets/love/heart.svg" alt="" />
+        <img class="ambient__heart ambient__heart--lg" style="top: 22%; right: 14%" src="/assets/love/heart.svg"
+          alt="" />
         <img class="ambient__heart" style="top: 48%; left: 8%" src="/assets/love/sparkle.svg" alt="" />
         <img class="ambient__heart" style="top: 62%; right: 12%" src="/assets/love/heart.svg" alt="" />
         <img class="ambient__heart ambient__heart--lg" style="bottom: 18%; left: 22%" src="/assets/love/sparkle.svg"
@@ -32,33 +33,24 @@
       </div>
     </div>
 
-    <button type="button" class="music-toggle" id="music-toggle" aria-label="နောက်ခံတေးဂီတ ပိတ်ရန်"
-      aria-pressed="false" title="တေးဂီတ">
-      <svg id="music-icon-on" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
-      </svg>
-      <svg id="music-icon-off" class="is-hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6zm7.1 14.5L4.5 3 3 4.5l16.6 16.6 1.5-1.6z" />
-      </svg>
-    </button>
-
     <main class="steps" id="steps">
       <section class="step is-active" data-step="invitation" id="step-invitation" aria-label="မင်္ဂလာဖိတ်စာ">
-        <div class="step__inner">
-          <article class="invite-card">
+        <div class="step__inner invite-stack">
+          <article class="invite-card" id="invite-card">
             <div class="invite-card__frame">
-              <img class="invite-card__corner invite-card__corner--tl" src="/assets/love/heart.svg" alt="" />
+              <!-- <img class="invite-card__corner invite-card__corner--tl" src="/assets/love/heart.svg" alt="" />
               <img class="invite-card__corner invite-card__corner--tr" src="/assets/love/heart.svg" alt="" />
               <img class="invite-card__corner invite-card__corner--bl" src="/assets/love/heart.svg" alt="" />
-              <img class="invite-card__corner invite-card__corner--br" src="/assets/love/heart.svg" alt="" />
+              <img class="invite-card__corner invite-card__corner--br" src="/assets/love/heart.svg" alt="" /> -->
 
               <img class="love-badge" src="/assets/love/hearts-pair.svg" alt="" />
               <h1 class="invite-title" id="invite-title">မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ</h1>
 
               <div class="invite-family" id="invite-groom-family">
-                <p>အမှတ် ၃၁ ဆေးရုံဟောင်းလမ်း မြို့မ ၃ ရက်ကွက်</p>
-                <p>ညောင်လေးပင်မြို့ ပဲခူးတိုင်းဒေသကြီး</p>
-                <p class="invite-parents">ဦးဇော်မိုးလွင်၊ ဒေါ်အေးအေးသန်း</p>
+                <p>ပဲခူးတိုင်းဒေသကြီး၊ ညောင်လေးပင်မြို့</p>
+                <p>မြို့မ (၃) ရက်ကွက်၊ ဆေးရုံဟောင်းလမ်းနေ</p>
+                <p class="invite-parents">ဦးဇော်မိုးလွင် + ဒေါ်အေးအေးသန်း တို့၏ သား</p>
+                <p>မခိုင်ခိုင်မြတ် ၏ အစ်ကို</p>
               </div>
               <p class="invite-name" id="invite-groom-name">မောင်ဇေယျာဖြိုး</p>
               <p class="invite-degree" id="invite-groom-degree">B.C.Sc (Computer Science)</p>
@@ -70,34 +62,133 @@
               </div>
 
               <div class="invite-family" id="invite-bride-family">
-                <p>အမှတ် ၁၅ ယုဇနလမ်း ကြံ့ခိုင်ရေးရက်ကွက်</p>
-                <p>သံဖြူဇရပ်မြို့ မွန်ပြည်နယ်</p>
-                <p class="invite-parents">ဦးထွန်းဝေ (ခ) ဦးရှော၊ ဒေါ်မြင့်အေး</p>
+                <p>မွန်ပြည်နယ်၊ သံဖြူဇရပ်မြို့၊</p>
+                <p>ကြံ့ခိုင်ရေးရက်ကွက်၊ ယုဇနလမ်းနေ</p>
+                <p class="invite-parents">ဦးထွန်းဝေ + ဒေါ်မြင့်အေး တို့၏ သမီး</p>
+                <p>ကိုမိုးသူ + မဖြိုးနန္ဒာဦး တို့၏ ညီမ၊<br />မောင်မြတ်ဘုန်းအောင် + မမေသဇင်ဖူး တို့၏ အစ်မ</p>
               </div>
               <p class="invite-name" id="invite-bride-name">မစုနန္ဒာအောင်</p>
               <p class="invite-degree" id="invite-bride-degree">B.C.Sc (Computer Science)</p>
 
-              <div class="invite-divider invite-divider--date" aria-hidden="true">
-                <span></span>
-                <img src="/assets/love/heart.svg" alt="" />
-                <span></span>
-              </div>
-
-              <div class="date-lockup" id="invite-date" aria-label="၁၇ ဇန်နဝါရီ ၂၀၂၇">
-                <p class="date-lockup__weekday" id="invite-weekday">တနင်္ဂနွေနေ့</p>
-                <div class="date-lockup__row">
-                  <span class="date-lockup__side" id="invite-month">ဇန်နဝါရီ</span>
-                  <span class="date-lockup__day" id="invite-day">၁၇</span>
-                  <span class="date-lockup__side" id="invite-year">၂၀၂၇</span>
-                </div>
-                <p class="date-lockup__time" id="invite-time">၁၀:၀၀ နံနက် – ၁:၀၀ နေ့လည်</p>
-              </div>
-
-              <div class="invite-venue">
-                <strong id="invite-venue">REHAT @ DUSUN TEKALI</strong>
-                <span id="invite-address"></span>
-              </div>
+              <p class="invite-request" id="invite-request">တို့၏ မင်္ဂလာဧည့်ခံပွဲ သို့ ကြွရောက်ပါရန်<br />နှစ်ဖက်သော
+                မိဘများနှင့် မင်္ဂလာမောင်နှံ မှ<br />ခင်မင်ရင်းနှီးစွာဖိတ်ကြားအပ်ပါသည်။</p>
               <p class="invite-status is-hidden" id="invite-status" hidden></p>
+              <button class="section-jump" type="button" data-scroll-target="details-card" aria-label="မင်္ဂလာအစီအစဉ်">
+                <span class="section-jump__label">မင်္ဂလာအစီအစဉ်</span>
+                <span class="section-jump__arrows" aria-hidden="true">
+                  <svg class="section-jump__chevron" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                  <svg class="section-jump__chevron" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </article>
+
+          <article class="invite-card details-card" id="details-card">
+            <div class="invite-card__frame">
+
+              <img class="love-badge" src="/assets/love/hearts-pair.svg" alt="" />
+              <h2 class="invite-title" id="details-title">မင်္ဂလာအစီအစဉ်</h2>
+
+              <div class="invite-details" id="invite-details">
+                <div class="invite-detail">
+                  <p class="invite-detail__label"><img src="/assets/love/heart.svg" alt="" />မင်္ဂလာနေ့ရက်<img
+                      src="/assets/love/heart.svg" alt="" /></p>
+                  <p class="invite-detail__value">၁၇ ရက်၊ ဇန်နဝါရီလ၊ ၂၀၂၇။</p>
+                </div>
+                <div class="invite-detail">
+                  <p class="invite-detail__label"><img src="/assets/love/heart.svg" alt="" />မင်္ဂလာအချိန်<img
+                      src="/assets/love/heart.svg" alt="" /></p>
+                  <p class="invite-detail__value">နံနက် (၇) နာရီ မှ နံနက် (၁၁) နာရီ အထိ။</p>
+                  <p class="invite-detail__place">(Malaysia)</p>
+                  <p class="invite-detail__value">နံနက် (၁၀) နာရီ မှ နေ့လည် (၁) နာရီ အထိ။</p>
+                </div>
+                <div class="invite-detail">
+                  <p class="invite-detail__label"><img src="/assets/love/heart.svg" alt="" />မင်္ဂလာနေရာ<img
+                      src="/assets/love/heart.svg" alt="" /></p>
+                  <p class="invite-detail__value">မွန်ပြည်နယ်၊ သံဖြူဇရပ်မြို့၊<br />ကြံ့ခိုင်ရေးရက်ကွက်၊ ယုဇနလမ်းနေ</p>
+                  <p class="invite-detail__value">ဦးထွန်းဝေ + ဒေါ်မြင့်အေး တို့၏ မင်္ဂလာနေအိမ်။</p>
+                  <p class="invite-detail__place">(Malaysia)</p>
+                  <p class="invite-detail__value invite-detail__value--venue">REHAT @ DUSUN TEKALI, H.S (D) 159986,
+                    <br />Sungai Tekali, Hulu Langat,
+                  </p>
+                  <p class="invite-detail__value invite-detail__value--venue">Selangor, Malaysia</p>
+                </div>
+              </div>
+              <button class="section-jump" type="button" data-scroll-target="gift-card" aria-label="မင်္ဂလာလက်ဖွဲ့">
+                <span class="section-jump__label">မင်္ဂလာလက်ဆောင်</span>
+                <span class="section-jump__arrows" aria-hidden="true">
+                  <svg class="section-jump__chevron" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                  <svg class="section-jump__chevron" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </article>
+
+          <article class="invite-card gift-card" id="gift-card">
+            <div class="invite-card__frame">
+              <!-- <img class="invite-card__corner invite-card__corner--tl" src="/assets/love/gift.svg" alt="" />
+              <img class="invite-card__corner invite-card__corner--tr" src="/assets/love/gift.svg" alt="" />
+              <img class="invite-card__corner invite-card__corner--bl" src="/assets/love/gift.svg" alt="" />
+              <img class="invite-card__corner invite-card__corner--br" src="/assets/love/gift.svg" alt="" /> -->
+
+              <p class="invite-detail__label gift-heading">
+                <img src="/assets/love/gift.svg" alt="" />
+                မင်္ဂလာလက်ဆောင်
+                <img src="/assets/love/gift.svg" alt="" />
+              </p>
+
+              <p class="gift-intro">မင်္ဂလာမောင်နှံတို့အတွက်<br />မင်္ဂလာလက်ဆောင် ပေးပို့နိုင်ပါသည်။</p>
+
+              <div class="gift-panel" id="gift-panel">
+                <div class="gift-gallery" id="gift-gallery">
+                  <figure class="gift-item">
+                    <img src="/assets/gifts/kbzpay-zay-yar-phyo.jpg" alt="KBZPay QR for Zay Yar Phyo" />
+                    <figcaption class="gift-account">Account Name: Zay Yar Phyo</figcaption>
+                    <a class="gift-save" href="/assets/gifts/kbzpay-zay-yar-phyo.jpg"
+                      download="Zay-Yar-Phyo-KBZPay.jpg">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 4v11" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <path d="M7.5 11.5 12 16l4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M5 19.5h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                      </svg>
+                      Save image
+                    </a>
+                  </figure>
+                  <div class="invite-divider gift-divider" aria-hidden="true">
+                    <span></span>
+                    <img src="/assets/love/gift.svg" alt="" />
+                    <span></span>
+                  </div>
+                  <figure class="gift-item">
+                    <img src="/assets/gifts/kbzpay-su-nandar-aung.jpg" alt="KBZPay QR for Daw Su Nandar Aung" />
+                    <figcaption class="gift-account">Account Name: Daw Su Nandar Aung</figcaption>
+                    <a class="gift-save" href="/assets/gifts/kbzpay-su-nandar-aung.jpg"
+                      download="Daw-Su-Nandar-Aung-KBZPay.jpg">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 4v11" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <path d="M7.5 11.5 12 16l4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M5 19.5h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                      </svg>
+                      Save image
+                    </a>
+                  </figure>
+                </div>
+                <p class="gift-thanks">ကျေးဇူးအထူးတင်ရှိပါသည်။</p>
+              </div>
             </div>
           </article>
         </div>
@@ -105,7 +196,7 @@
     </main>
   </div>
 
-  <audio id="bg-music" loop preload="auto" playsinline src="/assets/audio/background.mp3"></audio>
+  <audio id="bg-music" loop preload="auto" playsinline src="/assets/audio/background-my.mp3"></audio>
 
   <script src="/js/config.js"></script>
   <script src="/js/music.js"></script>
