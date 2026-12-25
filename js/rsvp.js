@@ -25,8 +25,29 @@
     return value === "1";
   }
 
+  function saveGuestName(name) {
+    const guestName = String(name || "").trim();
+    if (!guestName) return;
+    state.guestName = guestName;
+    try {
+      localStorage.setItem(config.storageKeys.guestName, guestName);
+    } catch (e) {
+      /* ignore quota / private mode */
+    }
+  }
+
+  function getGuestName() {
+    if (state.guestName) return state.guestName;
+    try {
+      return String(localStorage.getItem(config.storageKeys.guestName) || "").trim();
+    } catch (e) {
+      return "";
+    }
+  }
+
   function markSubmitted(isDemo) {
     state.submitted = true;
+    saveGuestName(state.guestName);
     if (!isGuardEnabled()) return;
     localStorage.setItem(
       config.storageKeys.rsvpSubmitted,
@@ -221,6 +242,7 @@
     }
 
     setSubmitting(false);
+    saveGuestName(payload.guest_name);
     setStatus(
       result.demo
         ? "RSVP saved locally (demo mode — configure apiUrl for Google Sheets)."
@@ -301,6 +323,7 @@
   global.WeddingRsvp = {
     init,
     getState,
+    getGuestName,
     loadSubmittedFlag,
   };
 })(window);

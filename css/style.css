@@ -510,7 +510,8 @@ body:has(#step-welcome.is-active) .ambient {
 
 #btn-rsvp-submit,
 #btn-maps,
-#btn-start-rsvp {
+#btn-start-rsvp,
+#btn-wish-send {
   margin-top: 0.15rem;
 }
 
@@ -885,6 +886,19 @@ body:has(#step-welcome.is-active) .ambient {
   background: url("../assets/love/letter-heart.svg") center / contain no-repeat;
   flex-shrink: 0;
   opacity: 0.9;
+}
+
+.wish-send {
+  margin: 0.85rem 0 0;
+  text-align: left;
+}
+
+.wish-send .form-group {
+  margin-bottom: 0.55rem;
+}
+
+.wish-send .is-hidden {
+  display: none;
 }
 
 /* Wish modal */

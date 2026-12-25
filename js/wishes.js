@@ -27,6 +27,15 @@
       list: document.getElementById("wishes-list"),
       empty: document.getElementById("wishes-empty"),
       heading: document.getElementById("wishes-heading"),
+      sendForm: document.getElementById("wish-send-form"),
+      sendNameGroup: document.getElementById("wish-send-name-group"),
+      sendName: document.getElementById("wish-send-name"),
+      sendNameError: document.getElementById("error-wish-send-name"),
+      sendMessage: document.getElementById("wish-send-message"),
+      sendMessageError: document.getElementById("error-wish-send-message"),
+      sendCount: document.getElementById("wish-send-count"),
+      sendButton: document.getElementById("btn-wish-send"),
+      sendStatus: document.getElementById("wish-send-status"),
       modal: document.getElementById("wish-modal"),
       modalName: document.getElementById("wish-modal-name"),
       modalMessage: document.getElementById("wish-modal-message"),
@@ -226,15 +235,158 @@
     localWishes = mergeWishes([wish].concat(localWishes));
   }
 
+  function knownGuestName() {
+    if (global.WeddingRsvp && typeof global.WeddingRsvp.getGuestName === "function") {
+      return global.WeddingRsvp.getGuestName();
+    }
+    return "";
+  }
+
+  function syncWishSendNameField() {
+    const { sendNameGroup, sendName } = els();
+    const guestName = knownGuestName();
+    if (!sendNameGroup) return;
+    sendNameGroup.classList.toggle("is-hidden", Boolean(guestName));
+    if (sendName && guestName) sendName.value = guestName;
+  }
+
+  function updateWishSendCount() {
+    const { sendMessage, sendCount } = els();
+    if (!sendMessage || !sendCount) return;
+    const max = global.WeddingConfig.messageMaxLength;
+    if (sendMessage.value.length > max) {
+      sendMessage.value = sendMessage.value.slice(0, max);
+    }
+    const current = sendMessage.value.length;
+    sendCount.textContent = current + " / " + max;
+    sendCount.classList.toggle("is-near-limit", current > max * 0.9);
+  }
+
+  function setWishSendStatus(text, type) {
+    const { sendStatus } = els();
+    if (!sendStatus) return;
+    sendStatus.textContent = text || "";
+    sendStatus.classList.remove("is-error", "is-success", "loading-dots");
+    if (type === "error") sendStatus.classList.add("is-error");
+    if (type === "success") sendStatus.classList.add("is-success");
+    if (type === "loading") sendStatus.classList.add("loading-dots");
+  }
+
+  function setWishSending(isSending) {
+    const { sendButton } = els();
+    if (!sendButton) return;
+    sendButton.disabled = isSending;
+    sendButton.textContent = isSending
+      ? "Sending..."
+      : global.WeddingConfig.copy.sendWishButton;
+  }
+
+  async function handleWishSend(event) {
+    event.preventDefault();
+    const {
+      sendName,
+      sendNameError,
+      sendMessage,
+      sendMessageError,
+    } = els();
+    const copy = global.WeddingConfig.copy;
+    const guestName = (knownGuestName() || (sendName && sendName.value) || "").trim();
+    const wishMessage = (sendMessage && sendMessage.value ? sendMessage.value : "").trim();
+    let ok = true;
+
+    if (!guestName) {
+      if (sendNameError) sendNameError.textContent = copy.wishSendNameEmpty;
+      ok = false;
+    } else if (sendNameError) {
+      sendNameError.textContent = "";
+    }
+
+    if (!wishMessage) {
+      if (sendMessageError) sendMessageError.textContent = copy.wishSendEmpty;
+      ok = false;
+    } else if (sendMessageError) {
+      sendMessageError.textContent = "";
+    }
+
+    if (!ok) return;
+
+    setWishSending(true);
+    setWishSendStatus("", null);
+
+    const result = await global.WeddingApi.submitWish({
+      guest_name: guestName,
+      wish_message: wishMessage,
+      status: "approved",
+    });
+
+    setWishSending(false);
+
+    if (!result || !result.ok) {
+      setWishSendStatus(
+        (result && result.error) || "Something went wrong. Please try again.",
+        "error"
+      );
+      return;
+    }
+
+    addLocalWish({
+      guest_name: guestName,
+      wish_message: wishMessage,
+      submitted_at: new Date().toISOString(),
+    });
+    cachedWishes = mergeWishes(cachedWishes);
+    renderWishes(cachedWishes);
+
+    if (sendMessage) sendMessage.value = "";
+    updateWishSendCount();
+    setWishSendStatus(copy.wishThanks, "success");
+  }
+
   function init() {
-    const { heading, modalClose, modalBackdrop } = els();
-    heading.textContent = global.WeddingConfig.copy.wishesHeading;
+    const {
+      heading,
+      sendForm,
+      sendMessage,
+      sendName,
+      modalClose,
+      modalBackdrop,
+    } = els();
+    const copy = global.WeddingConfig.copy;
+    heading.textContent = copy.wishesHeading;
+
+    const sendLabel = document.getElementById("label-wish-send");
+    const sendNameLabel = document.getElementById("label-wish-send-name");
+    const sendButton = document.getElementById("btn-wish-send");
+    if (sendLabel) sendLabel.textContent = copy.sendWishPrompt;
+    if (sendNameLabel) sendNameLabel.textContent = copy.sendWishNamePrompt;
+    if (sendButton) sendButton.textContent = copy.sendWishButton;
+    if (sendMessage) {
+      sendMessage.maxLength = global.WeddingConfig.messageMaxLength;
+      sendMessage.placeholder = copy.sendWishPlaceholder;
+      sendMessage.addEventListener("input", () => {
+        updateWishSendCount();
+        const { sendMessageError } = els();
+        if (sendMessage.value.trim() && sendMessageError) {
+          sendMessageError.textContent = "";
+        }
+      });
+      sendMessage.addEventListener("change", updateWishSendCount);
+      updateWishSendCount();
+    }
+    if (sendName) {
+      sendName.addEventListener("input", () => {
+        const { sendNameError } = els();
+        if (sendName.value.trim() && sendNameError) sendNameError.textContent = "";
+      });
+    }
+    if (sendForm) sendForm.addEventListener("submit", handleWishSend);
 
     if (modalClose) modalClose.addEventListener("click", closeWishModal);
     if (modalBackdrop) modalBackdrop.addEventListener("click", closeWishModal);
 
     global.WeddingNav.onChange((step) => {
       if (step === "thanks") {
+        syncWishSendNameField();
         loadWishes();
       } else {
         closeWishModal();

@@ -32,6 +32,7 @@ window.WeddingConfig = Object.freeze({
 
   storageKeys: Object.freeze({
     rsvpSubmitted: "wedding_rsvp_submitted",
+    guestName: "wedding_guest_name",
     musicMuted: "wedding_music_muted",
   }),
 
@@ -45,8 +46,14 @@ window.WeddingConfig = Object.freeze({
     guestCountPrompt: "How many guests will be joining us, including yourself?",
     messagePrompt: "Would you like to leave us a wish?",
     wishesHeading: "Wishes from friends & family",
+    sendWishPrompt: "Send wish",
+    sendWishPlaceholder: "Send a wish for the couple",
+    sendWishButton: "Send Wish",
+    sendWishNamePrompt: "Your name",
     wishThanks:
       "Thank you for sharing your lovely wishes!",
+    wishSendEmpty: "Please write a wish before sending.",
+    wishSendNameEmpty: "Please enter your name.",
     thanksAcceptTitle: "Thank You for Your RSVP!",
     thanksAcceptBody:
       "We can't wait to celebrate this special day with you.",
