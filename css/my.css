@@ -47,6 +47,7 @@ body.page-my {
   padding: 0;
   background: #fff;
   border-radius: 20px;
+  scroll-margin-top: 0.75rem;
 }
 
 .invite-card__frame {
@@ -60,7 +61,7 @@ body.page-my {
 #invite-card .invite-card__frame {
   --invite-pad-y: 0.95rem;
   --invite-pad-x: 0.8rem;
-  padding: var(--invite-pad-y) var(--invite-pad-x) 1.15rem;
+  padding: var(--invite-pad-y) var(--invite-pad-x) 1.5rem;
   overflow: hidden;
 }
 
@@ -97,7 +98,7 @@ body.page-my {
 
 .details-card .invite-card__frame {
   padding-top: 1.15rem;
-  padding-bottom: 1.2rem;
+  padding-bottom: 1.5rem;
 }
 
 .details-title {
@@ -456,7 +457,7 @@ body.page-my {
   #invite-card .invite-card__frame {
     --invite-pad-y: 1.05rem;
     --invite-pad-x: 0.9rem;
-    padding-bottom: 1.25rem;
+    padding-bottom: 1.75rem;
   }
 
   .invite-family p,
