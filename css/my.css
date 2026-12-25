@@ -19,7 +19,7 @@ body.page-my {
 
 .page-my .step {
   align-items: flex-start;
-  padding: 1.25rem;
+  padding: 0.75rem;
 }
 
 .page-my .step__inner {
@@ -32,6 +32,16 @@ body.page-my {
   gap: 1rem;
 }
 
+.invite-photo {
+  width: calc(100% + (var(--invite-pad-x) * 2));
+  max-width: none;
+  height: auto;
+  display: block;
+  margin: calc(var(--invite-pad-y) * -1) calc(var(--invite-pad-x) * -1) 0.85rem;
+  border-radius: 18px 18px 0 0;
+  object-fit: cover;
+}
+
 .invite-card {
   position: relative;
   padding: 0;
@@ -41,10 +51,17 @@ body.page-my {
 
 .invite-card__frame {
   position: relative;
-  padding: 1.45rem 1.15rem 1.5rem;
+  padding: 1.15rem 0.9rem 1.2rem;
   border: 1.5px solid var(--color-accent-gold);
   border-radius: 20px;
   background: #fff;
+}
+
+#invite-card .invite-card__frame {
+  --invite-pad-y: 0.95rem;
+  --invite-pad-x: 0.8rem;
+  padding: var(--invite-pad-y) var(--invite-pad-x) 1.15rem;
+  overflow: hidden;
 }
 
 .invite-card__frame::before {
@@ -79,8 +96,8 @@ body.page-my {
 }
 
 .details-card .invite-card__frame {
-  padding-top: 1.45rem;
-  padding-bottom: 1.5rem;
+  padding-top: 1.15rem;
+  padding-bottom: 1.2rem;
 }
 
 .details-title {
@@ -228,8 +245,8 @@ body.page-my {
 }
 
 .gift-card .invite-card__frame {
-  padding-top: 1.45rem;
-  padding-bottom: 1.5rem;
+  padding-top: 1.15rem;
+  padding-bottom: 1.2rem;
 }
 
 .gift-heading {
@@ -429,11 +446,17 @@ body.page-my {
 @media (min-width: 640px) {
   .page-my .step {
     align-items: center;
-    padding: 1.25rem;
+    padding: 0.85rem;
   }
 
   .invite-card__frame {
-    padding: 1.7rem 1.45rem 1.75rem;
+    padding: 1.3rem 1.05rem 1.35rem;
+  }
+
+  #invite-card .invite-card__frame {
+    --invite-pad-y: 1.05rem;
+    --invite-pad-x: 0.9rem;
+    padding-bottom: 1.25rem;
   }
 
   .invite-family p,
